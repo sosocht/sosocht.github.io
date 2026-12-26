@@ -304,3 +304,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 .hero .compte{gap:10px;min-width:0}
 .hero .compte b{font-size:clamp(30px,9.6vw,44px)}
 .hero .compte small{margin-left:2px}
+
+/* v13 : fermer en croix ronde */
+.fermer{position:relative;flex:none;width:32px;height:32px;min-width:0;min-height:0;border-radius:50%;background:var(--gris)}
+.fermer::before,.fermer::after{content:"";position:absolute;left:9px;top:15px;width:14px;height:2px;border-radius:2px;background:var(--doux);transform:rotate(45deg)}
+.fermer::after{transform:rotate(-45deg)}
+.fermer:active{transform:scale(.92)}
+.fermer:focus:not(:focus-visible){outline:0}

@@ -205,7 +205,7 @@ function boutonPdf(k, texte) {
 function feuille(t, contenu, courte) {
   var f = $('#feuille'); f.textContent = ''; f.classList.toggle('courte', !!courte);
   f.appendChild(el('div', { class: 'poignee' }));
-  f.appendChild(el('div', { class: 'f-tete' }, [el('h2', { text: t }), el('button', { type: 'button', class: 'fermer', text: 'OK', onclick: function () { f.close(); } })]));
+  f.appendChild(el('div', { class: 'f-tete' }, [el('h2', { text: t }), el('button', { type: 'button', class: 'fermer', 'aria-label': 'Fermer', onclick: function () { f.close(); } })]));
   [].concat(contenu).forEach(function (c) { if (c) f.appendChild(c); });
   f.showModal(); f.scrollTop = 0;
 }
