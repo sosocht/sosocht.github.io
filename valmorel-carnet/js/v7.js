@@ -378,6 +378,8 @@ function vueInfos(v) {
 /* ---------- démarrage ---------- */
 var mem; try { mem = JSON.parse(lire('carnet7')); } catch (e) {}
 if (mem) { choisir(mem[0]); occupe = true; $('#code-msg').textContent = 'Ouverture…';
-  deverrouiller(mem[0], mem[1]).then(function () { occupe = false; }, function () { occupe = false; ecrire('carnet7', null); $('#code-msg').textContent = 'Entre ton code'; }); }
+  var fini = function () { occupe = false; document.documentElement.classList.remove('auto'); };
+  deverrouiller(mem[0], mem[1]).then(fini, function (e) { fini(); if (e && e.name === 'OperationError') ecrire('carnet7', null); $('#code-msg').textContent = 'Entre ton code'; }); }
+else document.documentElement.classList.remove('auto');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

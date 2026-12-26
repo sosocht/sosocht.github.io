@@ -349,3 +349,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 .groupe .recus{display:grid;grid-template-columns:1fr 1fr}
 .groupe .ref{align-self:stretch;width:auto;flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 14px}
 .groupe .ref span{font-size:14px}
+
+/* v19 : reconnexion sans écran du code */
+html.auto .ecran{display:none!important}
+html.auto .porte::after{content:"";width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:tourne .8s linear infinite}
+@keyframes tourne{to{transform:rotate(1turn)}}
