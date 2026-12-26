@@ -166,7 +166,7 @@ function passe(e) {
   plus.appendChild(el('p', {}, [el('b', { text: 'Départ. ' }), e.de.ou]));
   plus.appendChild(el('p', {}, [el('b', { text: 'Arrivée. ' }), e.a.ou]));
   (e.jambes || []).forEach(function (x) { plus.appendChild(el('p', {}, [el('b', { text: x.titre + '. ' }), x.texte])); });
-  var ul = el('ul'); (e.savoir || []).forEach(function (t) { ul.appendChild(el('li', { text: t })); }); plus.appendChild(ul);
+  var ul = el('ul'); (e.savoir || []).forEach(function (t) { ul.appendChild(typeof t === 'string' ? el('li', { text: t }) : el('li', {}, [t.titre, el('ul', {}, t.liste.map(function (x) { return el('li', { text: x }); }))])); }); plus.appendChild(ul);
   (D.refs[e.id] || []).forEach(function (r) { if (r.label !== 'Sièges') plus.appendChild(el('div', { class: 'ref' }, [el('span', { text: r.label }), el('b', { text: r.value })])); });
   (D.liens[e.id] || []).forEach(function (l) { plus.appendChild(lien(l.label, l.url)); });
   return el('article', { class: 'passe ' + e.operateur }, [
