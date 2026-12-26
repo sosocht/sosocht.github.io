@@ -171,19 +171,31 @@ function passe(e) {
   (D.liens[e.id] || []).forEach(function (l) { plus.appendChild(lien(l.label, l.url)); });
   return el('article', { class: 'passe ' + e.operateur }, [
     el('div', { class: 'p-marque' }, [el('b', { text: MARQUES[e.operateur] }), el('span', { text: e.jour })]),
-    el('div', { class: 'p-trajet' }, [
+    e.ligne ? schema(e) : el('div', { class: 'p-trajet' }, [
       el('div', {}, [el('strong', { text: e.de.heure }), el('span', { text: e.de.lieu })]),
       el('div', { class: 'p-ligne' }, el('small', { text: e.duree })),
       el('div', {}, [el('strong', { text: e.a.heure }), el('span', { text: e.a.lieu })])]),
     siege ? el('div', { class: 'p-siege' }, [el('span', { text: 'Ton siège' }), el('b', { text: siege })]) : null,
     el('div', { class: 'perfo' }),
-    el('div', { class: 'p-actions' }, [el('button', { type: 'button', class: 'btn plein', text: 'Afficher le billet', onclick: function () { billet(e); } }), lien('Y aller', carte(e.de.carte))]),
+    el('div', { class: 'p-actions' }, [el('button', { type: 'button', class: 'btn plein', text: 'Afficher le billet', onclick: function () { billet(e); } }), lien('Y aller', e.ligne ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(e.de.carte) + '&destination=' + encodeURIComponent(e.a.carte) + '&travelmode=transit' : carte(e.de.carte))]),
     el('details', {}, [el('summary', { text: 'Détails' }), plus])]);
+}
+function schema(e) {
+  var z = el('div', { class: 'schema' });
+  e.ligne.forEach(function (t, i) {
+    if (i) z.appendChild(el('div', { class: 'change', text: '⇄  ' + e.changement }));
+    z.appendChild(el('div', { class: 'panneau' }, [el('small', { text: t.num + ' · direction' }), el('b', { text: t.dir })]));
+    var ol = el('ol');
+    t.stops.forEach(function (s, k) { ol.appendChild(el('li', { class: k === 0 || k === t.stops.length - 1 ? 'fort' : null }, [el('time', { text: s[0] }), el('span', { text: s[1] })])); });
+    z.appendChild(ol);
+  });
+  return z;
 }
 function pause(e) {
   var i = e.itineraire;
   var h = i ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(i.de) + '&destination=' + encodeURIComponent(i.a) + '&travelmode=transit' : carte(e.lieu);
-  return el('div', { class: 'pause' }, [el('p', {}, [el('b', { text: e.duree }), ' ' + e.texte]), lien('Carte', h, 'mini'),
+  return el('div', { class: 'pause' }, [el('p', {}, [el('b', { text: e.duree }), e.texte ? ' ' + e.texte : '']), lien('Carte', h, 'mini'),
+    e.chemin ? el('div', { class: 'chemin' }, e.chemin.map(function (c) { return el('span', { text: c }); })) : null,
     e.extra ? el('a', { class: 'astuce', href: carte(e.extra.carte), target: '_blank', rel: 'noopener' }, [el('b', { text: e.extra.titre }), el('span', { text: e.extra.texte })]) : null]);
 }
 
