@@ -323,12 +323,13 @@ function pause(e) {
   var z = el('div', { class: 'liaison' }, el('p', {}, [el('strong', { text: e.gros }), el('span', { text: e.sous })]));
   if (e.chemin) z.appendChild(el('div', { class: 'l-chemin' }, e.chemin.map(function (c) {
     var ic = el('i', { class: c.m === 'pied' ? 'pied' : 'metro' });
-    if (c.m === 'pied') ic.innerHTML = PIED; else ic.textContent = c.m;
+    if (c.m === 'pied') ic.innerHTML = PIED; else if (c.m === 'ticket') { ic.className = 'pied'; ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES.billets + '</svg>'; } else ic.textContent = c.m;
     return el('span', {}, [ic, c.txt, c.prix ? el('em', { class: 'prix', text: c.prix }) : null]);
   })));
   if (e.metro) { var s = schema({ ligne: [e.metro] }); s.className = 'schema metro-s'; z.appendChild(s); }
   var go = lien('', h, 'act gris'); go.appendChild(ico('route')); go.appendChild(document.createTextNode(e.chemin ? 'Itinéraire' : 'Gare'));
   z.appendChild(el('div', { class: 'actions' }, [go, e.extra ? el('a', { class: 'act blanc', href: e.extra.url, target: '_blank', rel: 'noopener' }, [el('img', { src: e.extra.logo, alt: '' }), e.extra.titre + ' · ' + e.extra.texte.replace(' à pied', '')]) : null]));
+  if (e.fin) z.appendChild(z.firstChild);
   return z;
 }
 
