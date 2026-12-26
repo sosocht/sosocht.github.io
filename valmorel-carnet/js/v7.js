@@ -31,13 +31,12 @@ function deverrouiller(u, code) {
       .then(function (k) { return ouvre(k, b64(m.users[u].cle)); });
   }).then(aes).then(function (k) { cle = k; return prends('data/s7.enc'); })
     .then(function (buf) { return ouvre(cle, new Uint8Array(buf)); })
-    .then(function (c) { D = JSON.parse(new TextDecoder().decode(c)); moi = u; ['sofian', 'jules'].forEach(function (n) { if (D.img['pp_' + n]) ecrire('carnet7-pp-' + n, D.img['pp_' + n]); }); ecrire('carnet7', JSON.stringify([u, code])); ecrire('carnet-mdp', null); entrer(); });
+    .then(function (c) { D = JSON.parse(new TextDecoder().decode(c)); moi = u; ecrire('carnet7-pp-sofian', null); ecrire('carnet7-pp-jules', null); ecrire('carnet7', JSON.stringify([u, code])); ecrire('carnet-mdp', null); entrer(); });
 }
 
 function avatar(n, u) {
-  var p = lire('carnet7-pp-' + u);
-  n.style.backgroundImage = p ? 'url("' + p + '")' : '';
-  n.textContent = p ? '' : NOMS[u][0];
+  n.style.backgroundImage = 'url("pp/' + u + '.webp")';
+  n.textContent = '';
   return n;
 }
 [].forEach.call(document.querySelectorAll('.profil'), function (b) { avatar(b.querySelector('.av'), b.dataset.u); });
