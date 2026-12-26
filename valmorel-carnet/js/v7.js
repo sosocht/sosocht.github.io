@@ -288,7 +288,7 @@ function pause(e) {
   if (e.chemin) z.appendChild(el('div', { class: 'l-chemin' }, e.chemin.map(function (c) {
     var ic = el('i', { class: c.m === 'pied' ? 'pied' : 'metro' });
     if (c.m === 'pied') ic.innerHTML = PIED; else ic.textContent = c.m;
-    return el('span', {}, [ic, c.txt]);
+    return el('span', {}, [ic, c.txt, c.prix ? el('em', { class: 'prix', text: c.prix }) : null]);
   })));
   var go = lien('', h, 'act gris'); go.appendChild(ico('route')); go.appendChild(document.createTextNode(e.chemin ? 'Itinéraire' : 'Gare'));
   z.appendChild(el('div', { class: 'actions' }, [go, e.extra ? el('a', { class: 'act blanc', href: e.extra.url, target: '_blank', rel: 'noopener' }, [el('img', { src: e.extra.logo, alt: '' }), e.extra.titre + ' · ' + e.extra.texte.replace(' à pied', '')]) : null]));
