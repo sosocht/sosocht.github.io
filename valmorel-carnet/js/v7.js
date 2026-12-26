@@ -218,7 +218,7 @@ function vueBillets(v) {
     peindre(); tic = setInterval(peindre, 1000);
     v.appendChild(el('button', { type: 'button', class: 'hero', onclick: function () { billet(suivant); } }, [
       el('span', { class: 'sur', text: 'Prochain départ · ' + suivant.jour }), el('strong', { text: suivant.de.lieu + ' → ' + suivant.a.lieu }), cpt,
-      el('span', { class: 'voir', text: 'Voir le billet' })]));
+      el('span', { class: 'voir' }, [ico('billet'), 'Billet'])]));
   }
   var seg = el('div', { class: 'seg' });
   [['aller', 'Aller'], ['retour', 'Retour']].forEach(function (s) {
@@ -244,8 +244,22 @@ function passe(e) {
       el('div', {}, [el('strong', { text: e.a.heure }), el('span', { text: e.a.lieu })])]),
     siege ? el('div', { class: 'p-siege' }, [el('span', { text: 'Ton siège' }), el('b', { text: siege })]) : null,
     el('div', { class: 'perfo' }),
-    el('div', { class: 'p-actions' }, [el('button', { type: 'button', class: 'btn plein', text: 'Afficher le billet', onclick: function () { billet(e); } }), lien('Y aller', e.ligne ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(e.de.carte) + '&destination=' + encodeURIComponent(e.a.carte) + '&travelmode=transit' : carte(e.de.carte))]),
-    el('details', {}, [el('summary', { text: 'Détails' }), plus])]);
+    pied(e, plus),
+    plus]);
+}
+var IC = {
+  billet: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h1"/>',
+  route: '<path d="M20 4L3 11.5l7 2.5 2.500 7z"/>',
+  chevron: '<path d="M7 10l5 5 5-5"/>'
+};
+function ico(n) { var s = el('span', { class: 'ico' }); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + '</svg>'; return s; }
+function pied(e, plus) {
+  plus.hidden = true;
+  var d = el('button', { type: 'button', class: 'b-details', 'aria-expanded': 'false' }, ['Détails', ico('chevron')]);
+  d.onclick = function () { plus.hidden = !plus.hidden; d.setAttribute('aria-expanded', String(!plus.hidden)); };
+  var y = lien('', e.ligne ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(e.de.carte) + '&destination=' + encodeURIComponent(e.a.carte) + '&travelmode=transit' : carte(e.de.carte), 'b-rond');
+  y.setAttribute('aria-label', 'Itinéraire'); y.appendChild(ico('route'));
+  return el('div', { class: 'p-pied' }, [d, y, el('button', { type: 'button', class: 'b-billet', onclick: function () { billet(e); } }, [ico('billet'), 'Billet'])]);
 }
 function schema(e) {
   var z = el('div', { class: 'schema' });
@@ -258,12 +272,18 @@ function schema(e) {
   });
   return z;
 }
+var PIED = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="M10 21l2-6-2.5-2.500L11 8l3 1.500 2 3h3M11 8l-3 2v3M13 15l2.500 2 .500 4"/></svg>';
 function pause(e) {
   var i = e.itineraire;
-  var h = i ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(i.de) + '&destination=' + encodeURIComponent(i.a) + '&travelmode=transit' : carte(e.lieu);
-  return el('div', { class: 'pause' }, [el('p', {}, [el('b', { text: e.duree }), e.texte ? ' ' + e.texte : '']), lien('Carte', h, 'mini'),
-    e.chemin ? el('div', { class: 'chemin' }, e.chemin.map(function (c) { return el('span', { text: c }); })) : null,
-    e.extra ? el('a', { class: 'astuce', href: carte(e.extra.carte), target: '_blank', rel: 'noopener' }, [el('b', { text: e.extra.titre }), el('span', { text: e.extra.texte })]) : null]);
+  var h = i ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(i.de) + '&destination=' + encodeURIComponent(i.a) + '&travelmode=' + (i.mode || 'transit') : carte(e.lieu);
+  var z = el('div', { class: 'liaison' }, el('div', { class: 'l-tete' }, [el('p', {}, [el('strong', { text: e.gros }), el('span', { text: e.sous })]), lien(e.chemin ? 'Itinéraire' : 'Gare', h, 'mini')]));
+  if (e.chemin) z.appendChild(el('div', { class: 'l-chemin' }, e.chemin.map(function (c) {
+    var ic = el('i', { class: c.m === 'pied' ? 'pied' : 'metro' });
+    if (c.m === 'pied') ic.innerHTML = PIED; else ic.textContent = c.m;
+    return el('span', {}, [ic, c.txt]);
+  })));
+  if (e.extra) z.appendChild(el('a', { class: 'magasin', href: e.extra.url, target: '_blank', rel: 'noopener' }, [el('img', { src: e.extra.logo, alt: '' }), el('p', {}, [el('strong', { text: e.extra.titre }), el('span', { text: e.extra.texte })]), el('em', { text: 'Y aller' })]));
+  return z;
 }
 
 /* ---------- sac à dos ---------- */
