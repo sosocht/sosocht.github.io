@@ -349,9 +349,8 @@ function vueInfos(v) {
   var ou = lien('', carte(S.carte), 'b-i'); ou.setAttribute('aria-label', 'Aller au magasin'); ou.appendChild(ico('pin'));
   v.appendChild(bloc(S.titre, [
     el('div', { class: 'g-tete' }, [el('p', {}, [el('b', { text: S.magasin }), el('br'), el('span', { class: 'doux', text: S.adresse })]), ou]),
-    el('p', { text: S.texte }), el('p', {}, [el('b', { text: 'Pour toi : ' }), S.perso[moi]]),
-    ref('Réservation', S.ref), duo(pdfVue('ski', S.titre, 'Bon'), tel(S.tel))],
-    function () { feuille(S.titre, el('p', { text: S.note }), true); }));
+    el('ul', { class: 'puces' }, S.points.concat(S.perso[moi]).map(function (x) { return el('li', { text: x }); })),
+    ref('Réservation', S.ref), duo(pdfVue('ski', S.titre, 'Bon'), tel(S.tel))]));
   v.appendChild(bloc(I.forfait.titre, [el('p', { text: I.forfait.texte }), ref('Commande', I.forfait.ref),
     duo(pdfVue('forfait', I.forfait.titre, 'Facture'), tel(I.forfait.tel))]));
   if (moi === 'sofian') {

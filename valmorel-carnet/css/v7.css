@@ -334,3 +334,4 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 .passe .refs .ref span{font-size:14px}
 .passe .refs .ref b{font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
 .passe .refs .ref:only-child{gap:14px}
+.puces{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
