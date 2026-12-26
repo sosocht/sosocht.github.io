@@ -367,3 +367,7 @@ html.auto .porte::after{content:"";width:30px;height:30px;border-radius:50%;bord
 .plus .btn,.passe.alti .plus .btn{background:none;border:1.5px solid var(--bleu);color:var(--bleu);border-radius:23px;min-height:46px;margin-top:4px}
 .plus .btn::after{content:"↗";margin-left:8px;font-weight:700}
 .liaison{margin:22px 8px;gap:10px}
+
+/* v22 : lundi en rouge */
+.frise .lundi{background:var(--rouge);color:#fff}
+.frise .lundi{background:color-mix(in srgb,var(--rouge) 14%,transparent);color:var(--rouge)}
