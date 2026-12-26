@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Projet numérique Tesla · Oral RCN</title>
+<link rel="icon" type="image/png" href="../assets/logos/tesla-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<!-- Fichier genere par scratchpad/tesla/assemble/assemble.py a partir de decisions/versions/ : ne pas retoucher a la main. -->
+<style>
+
+:root{--encre:#0a0a0a;--bleu:#1d9bf0;--sourdine:rgba(10,10,10,.55);--filet:#e4e4e2;
+  --t-texte:max(14px,1.1vw);--t-detail:max(12px,.94vw);--rail:6vh;--k:1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#000;color:var(--encre);scroll-snap-type:y mandatory;overflow-x:hidden}
+a{text-decoration:none}
+
+/* une slide = un ecran ; la scene 1280x720 est mise a l'echelle et centree, le fond couvre tout l'ecran */
+.zs{height:100vh;height:100svh;width:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate}
+.zscene{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform:scale(var(--k));transform-origin:center center;z-index:2}
+.zscene>section{position:relative;width:1280px;height:720px;overflow:hidden}
+
+/* animations : jouees a l'arrivee sur la slide (classe .ici), coupees ailleurs */
+.zs:not(.ici) .zscene *,.zs:not(.ici) .zscene *::before,.zs:not(.ici) .zscene *::after,
+.zs:not(.ici)::before,.zs:not(.ici)::after,.zs:not(.ici) .zscene{animation:none!important}
+
+/* rail de sommaire : capsule en verre, masquee, elle apparait au survol du bord gauche */
+.zone-rail{position:fixed;left:0;top:0;bottom:0;width:20px;z-index:49}
+.rail{position:fixed;top:1.4vh;bottom:1.4vh;left:.9vh;width:var(--rail);border-radius:2.6vh;border:1px solid rgba(10,10,10,.08);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;padding:0 0 1.8vh;z-index:50;
+  background:color-mix(in srgb,#fff 28%,transparent);-webkit-backdrop-filter:blur(1.5px) saturate(1.15);backdrop-filter:blur(1.5px) saturate(1.15);
+  box-shadow:inset 1px 1px 1px rgba(255,255,255,.6),0 8px 30px rgba(10,10,10,.12);
+  opacity:0;transform:translateX(-140%);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.zone-rail:hover+.rail,.rail:hover,.rail:focus-within{opacity:1;transform:none;pointer-events:auto}
+.rail .logo{flex:none;display:block;width:100%;padding:1.2vh 1vh .4vh}
+.rail .logo img{width:100%;height:auto;display:block}
+.rail .liens{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1vh;padding:1vh 0;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.rail .liens::-webkit-scrollbar{display:none}
+.rail .liens a{flex:none;width:3.6vh;height:3.6vh;display:grid;place-items:center;border-radius:1.1vh;background:rgba(255,255,255,.62);border:1px solid var(--filet);
+  font-size:var(--t-detail);font-weight:600;color:var(--sourdine);transform-origin:center;transition:transform .12s ease-out,opacity .12s ease-out}
+.rail .liens a:first-child{margin-top:auto}.rail .liens a:last-child{margin-bottom:auto}
+.rail .liens a.on{color:#fff;background:var(--encre);border-color:var(--encre)}
+.rail .bar{flex:none;width:2vh;height:12vh;margin-top:.6vh;border-radius:999px;background:rgba(10,10,10,.14);overflow:hidden}
+.rail .bar i{display:block;width:100%;background:var(--bleu);height:0;border-radius:999px}
+
+/* notes orateur, touche N */
+.notes{display:none;text-align:left;position:fixed;left:0;right:0;bottom:0;background:var(--encre);color:#fff;padding:1.6vh 4vw;font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  font-size:var(--t-texte);line-height:1.5;max-height:56vh;overflow:auto;z-index:60;cursor:text;outline:0;white-space:pre-line}
+body.notesvues .zs.ici .notes{display:block}
+.notes:focus{box-shadow:inset 0 3px 0 var(--bleu)}
+.notes::after{content:attr(data-aide);display:block;margin-top:.7em;font-size:var(--t-detail);color:rgba(255,255,255,.5);user-select:none}
+.toast{position:fixed;left:50%;bottom:3vh;transform:translateX(-50%);background:var(--bleu);color:#fff;border-radius:999px;padding:.5em 1.2em;font-size:var(--t-texte);font-weight:600;z-index:95;opacity:0;transition:opacity .25s;pointer-events:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.toast.on{opacity:1}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#000;scroll-snap-type:none;overflow:visible;scroll-behavior:auto}
+  .rail,.zone-rail,.notes,.toast{display:none!important}
+  .zs{width:1280px;height:720px;break-after:page;page-break-after:always;break-inside:avoid;overflow:hidden;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #w16{break-after:auto;page-break-after:auto}
+  .zscene{position:relative;left:0;top:0;margin:0;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@property --ouv{syntax:"<length>";inherits:true;initial-value:1100px}
+/* ===== fonds plein ecran (photos et voiles deplaces de la section vers l'ecran) ===== */
+/* fond plein ecran slide 5 */
+#w5::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,26,32,.86),rgba(23,26,32,.92)),url(../img/presentation.jpg) center/cover}
+#s5{background:transparent!important}
+/* fond plein ecran slide 7 */
+#w7::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(23,26,32,.84),rgba(23,26,32,.93)),url(../img/presentation.jpg) center/cover}
+#s7{background:transparent!important}
+/* fond plein ecran slide 9 */
+#w9::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(23,26,32,.84),rgba(23,26,32,.93)),url(../img/presentation.jpg) center/cover}
+#s9{background:transparent!important}
+/* fond plein ecran slide 10 */
+#w10::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/cover.jpg) center 60%/cover no-repeat}
+#w10::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(23,26,32,.82),rgba(23,26,32,.7))}
+#s10{background:transparent!important}
+/* fond plein ecran slide 11 */
+#w11::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/presentation.jpg) right bottom/cover no-repeat}
+#w11::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(23,26,32,.88),rgba(23,26,32,.76))}
+#s11{background:transparent!important}
+/* fond plein ecran slide 12 */
+#w12::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/cover.jpg) center 62%/cover no-repeat}
+#w12::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(23,26,32,.84),rgba(23,26,32,.7))}
+#s12{background:transparent!important}
+/* fond plein ecran slide 14 */
+#w14::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/cover.jpg) center 70%/cover no-repeat}
+#w14::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(23,26,32,.88),rgba(23,26,32,.8))}
+#s14{background:transparent!important}
+/* fond plein ecran slide 16 */
+#w16::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/cover.jpg) center 55%/cover no-repeat}
+#w16::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.68))}
+@media (prefers-reduced-motion:no-preference){#w16::before{animation:s16-zoom 1.8s cubic-bezier(.3,.7,.3,1) backwards}}
+#s16{background:transparent!important}
+/* ===== slides, regles cadrees par id de section ===== */
+/* ===== slide 1 (version A) ===== */
+#s1,#s1 *{box-sizing:border-box;margin:0;padding:0}
+#s1{width:1280px;height:720px;overflow:hidden}
+#s1{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s1{position:relative;width:1280px;height:720px;overflow:hidden}
+#s1 a{color:inherit;text-decoration:none;cursor:pointer}
+#s1 img{display:block}
+#s1 b,#s1 strong{font-weight:600}
+#s1 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s1 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s1 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s1 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s1-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s1-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s1-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s1-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s1-fade{from{opacity:0}}
+@keyframes s1-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s1-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s1-grow{from{transform:scaleX(0)}}
+@keyframes s1-growY{from{transform:scaleY(0)}}
+@keyframes s1-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s1-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s1-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s1-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s1-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s1{background:#000;color:#fff}
+#s1 .ph{position:absolute;left:0;top:222px;width:1280px;height:381px;background:url(../assets/roadster-cote-hd.jpg) center/cover;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 76%,transparent 100%)}
+#s1 h1{position:absolute;left:64px;top:78px;font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+#s1 .bar{position:absolute;left:64px;top:62px;width:44px;height:3px;background:#E31937;transform-origin:left}
+#s1 .court{position:absolute;left:66px;top:156px;font-size:20px;color:rgba(255,255,255,.72)}
+#s1 .sig{position:absolute;left:64px;bottom:34px;font-size:14px;line-height:1.6}
+#s1 .sig .r{color:#E31937;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+#s1 .sig .a{color:rgba(255,255,255,.78)}
+#s1 .num{color:rgba(255,255,255,.6)}
+@media (prefers-reduced-motion:no-preference){#s1 .ph{animation:s1-fromR 1.7s cubic-bezier(.2,.7,.2,1) backwards}
+#s1 h1{animation:s1-up 1.1s .2s ease-out backwards}
+#s1 .court{animation:s1-up 1.1s .4s ease-out backwards}
+#s1 .bar{animation:s1-grow 1s ease-out backwards}
+#s1 .sig{animation:s1-fade 1.2s 1s ease-out backwards}}
+/* ===== slide 2 (version A) ===== */
+#s2,#s2 *{box-sizing:border-box;margin:0;padding:0}
+#s2{width:1280px;height:720px;overflow:hidden}
+#s2{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s2{position:relative;width:1280px;height:720px;overflow:hidden}
+#s2 a{color:inherit;text-decoration:none;cursor:pointer}
+#s2 img{display:block}
+#s2 b,#s2 strong{font-weight:600}
+#s2 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s2 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s2 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s2 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s2-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s2-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s2-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s2-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s2-fade{from{opacity:0}}
+@keyframes s2-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s2-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s2-grow{from{transform:scaleX(0)}}
+@keyframes s2-growY{from{transform:scaleY(0)}}
+@keyframes s2-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s2-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s2-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s2-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s2-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s2{background:#000;color:#fff}
+#s2 .ph{position:absolute;left:0;top:0;width:1280px;height:420px;overflow:hidden}
+#s2 .ph i{position:absolute;inset:0;background:url(../assets/roadster-cote-hd.jpg) 60% 50%/cover;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+#s2 .glass{left:64px;bottom:44px}
+#s2 h2{position:absolute;left:64px;top:62px;font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;z-index:5}
+#s2 .cols{position:absolute;left:64px;right:64px;top:500px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+#s2 .col{border-top:1px solid rgba(255,255,255,.28);padding-top:18px}
+#s2 .col .n{font-size:12px;font-weight:600;letter-spacing:.16em;color:#E31937}
+#s2 .col b{display:block;font-size:30px;font-weight:500;letter-spacing:-.02em;margin:6px 0 6px}
+#s2 .col span{color:rgba(255,255,255,.62)}
+#s2 .num{color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:no-preference){#s2 .ph i{animation:s2-drift 2s ease-out backwards,s2-fade 1.2s ease-out backwards}
+#s2 h2{animation:s2-down 1s .2s ease-out backwards}
+#s2 .glass{animation:s2-fade 1s 1s backwards}
+#s2 .col{animation:s2-up .9s ease-out backwards}
+#s2 .col:nth-child(2){animation-delay:.25s}
+#s2 .col:nth-child(3){animation-delay:.5s}}
+/* ===== slide 3 (version D) ===== */
+#s3,#s3 *{box-sizing:border-box;margin:0;padding:0}
+#s3{width:1280px;height:720px;overflow:hidden}
+#s3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s3{position:relative;width:1280px;height:720px;overflow:hidden}
+#s3 a{color:inherit;text-decoration:none;cursor:pointer}
+#s3 img{display:block}
+#s3 b,#s3 strong{font-weight:600}
+#s3 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s3 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s3 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s3 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s3-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s3-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s3-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s3-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s3-fade{from{opacity:0}}
+@keyframes s3-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s3-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s3-grow{from{transform:scaleX(0)}}
+@keyframes s3-growY{from{transform:scaleY(0)}}
+@keyframes s3-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s3-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s3-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s3-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s3-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s3 .face{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+#s3 .ph0{display:grid;place-items:center;background:#8C8F94;color:#fff;font-size:12px;font-weight:600;border:2px solid rgba(255,255,255,.5)}
+#s3{background:#F2EFE9;color:#111}
+#s3 h2{position:absolute;left:64px;top:56px;font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+#s3 .rows{position:absolute;left:64px;top:160px;width:640px}
+#s3 .row{display:grid;grid-template-columns:56px 1fr 84px;gap:20px;align-items:center;padding:18px 0;border-top:1.5px solid #111}
+#s3 .row:last-child{border-bottom:1.5px solid #111}
+#s3 .row .lg{width:56px;height:48px;object-fit:contain}
+#s3 .row b{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+#s3 .face{width:84px;height:84px;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#s3 .ph0{font-size:13px}
+#s3 .d1,#s3 .d2{position:absolute;width:260px;background:#fff;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+#s3 .d1{left:770px;top:90px;transform:rotate(-4deg)}
+#s3 .d2{left:940px;top:260px;transform:rotate(3deg)}
+#s3 .d1 img,#s3 .d2 img{width:100%}
+#s3 .hand{position:absolute;left:720px;top:640px;font-family:Caveat,cursive;font-size:32px;color:#E31937;transform:rotate(-3deg);white-space:nowrap}
+#s3 .num{color:#555}
+@media (prefers-reduced-motion:no-preference){#s3 h2{animation:s3-fade 1s backwards}
+#s3 .row{animation:s3-up .9s ease-out backwards}
+#s3 .row:nth-child(2){animation-delay:.2s}
+#s3 .row:nth-child(3){animation-delay:.4s}
+#s3 .row:nth-child(4){animation-delay:.6s}
+#s3 .d1{animation:s3-tilt 1.2s .3s backwards}
+#s3 .d2{animation:s3-tilt 1.2s .6s backwards}
+#s3 .hand{animation:s3-fade 1s 1.4s backwards}}
+/* ===== slide 4 (version A) ===== */
+#s4,#s4 *{box-sizing:border-box;margin:0;padding:0}
+#s4{width:1280px;height:720px;overflow:hidden}
+#s4{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s4{position:relative;width:1280px;height:720px;overflow:hidden}
+#s4 a{color:inherit;text-decoration:none;cursor:pointer}
+#s4 img{display:block}
+#s4 b,#s4 strong{font-weight:600}
+#s4 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s4 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s4 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s4 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s4-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s4-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s4-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s4-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s4-fade{from{opacity:0}}
+@keyframes s4-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s4-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s4-grow{from{transform:scaleX(0)}}
+@keyframes s4-growY{from{transform:scaleY(0)}}
+@keyframes s4-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s4-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s4-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s4-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s4-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s4{background:#000;color:#fff}
+#s4 h2{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+#s4 .grp{position:absolute;left:0;right:0;top:140px;height:520px;display:flex;justify-content:center;align-items:center;gap:120px}
+#s4 .fl{display:flex;gap:20px}
+#s4 .fl img{height:480px;width:auto;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px rgba(227,25,55,.12)}
+#s4 .info{width:290px;display:flex;flex-direction:column;gap:26px}
+#s4 .cv{height:30px;width:auto;align-self:flex-start}
+#s4 .it{border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+#s4 .v{display:block;font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+#s4 .v.big{color:#E31937}
+#s4 .d{display:block;color:rgba(255,255,255,.62);margin-top:2px}
+#s4 .num{color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:no-preference){#s4 h2{animation:s4-down 1s backwards}
+#s4 .f1{animation:s4-up 1s .1s ease-out backwards}
+#s4 .f2{animation:s4-up 1s .35s ease-out backwards}
+#s4 .info{animation:s4-fade 1.2s .8s backwards}}
+/* ===== slide 5 (version C) ===== */
+#s5,#s5 *{box-sizing:border-box;margin:0;padding:0}
+#s5{width:1280px;height:720px;overflow:hidden}
+#s5{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s5{position:relative;width:1280px;height:720px;overflow:hidden}
+#s5 a{color:inherit;text-decoration:none;cursor:pointer}
+#s5 img{display:block}
+#s5 b,#s5 strong{font-weight:600}
+#s5 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s5 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s5 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s5 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s5-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s5-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s5-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s5-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s5-fade{from{opacity:0}}
+@keyframes s5-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s5-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s5-grow{from{transform:scaleX(0)}}
+@keyframes s5-growY{from{transform:scaleY(0)}}
+@keyframes s5-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s5-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s5-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s5-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s5-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s5{background:#171A20;color:#fff}
+#s5>*{z-index:2}
+#s5 h2{position:absolute;left:64px;top:56px;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+#s5 h2 span{background:linear-gradient(#E31937,#E31937) 0 100%/100% 5px no-repeat;padding-bottom:10px;display:inline-block}
+#s5 .vol{position:absolute;left:330px;top:130px;width:920px;height:470px}
+#s5 .vol img{position:absolute;height:350px;width:auto;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+#s5 .vol img:nth-child(1){left:0;top:120px}
+#s5 .vol img:nth-child(2){left:150px;top:96px}
+#s5 .vol img:nth-child(3){left:300px;top:72px}
+#s5 .vol img:nth-child(4){left:450px;top:48px}
+#s5 .vol img:nth-child(5){left:600px;top:24px}
+#s5 .vol img:nth-child(6){left:750px;top:0}
+#s5 .cred{position:absolute;left:48px;top:210px;width:260px;display:flex;flex-direction:column;gap:14px}
+#s5 .cv{height:42px;width:auto;background:#fff;border-radius:10px;padding:6px 12px;align-self:flex-start}
+#s5 .cred b{white-space:nowrap;display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+#s5 .d{color:rgba(255,255,255,.75)}
+#s5 .cred::before{content:"";width:48px;height:4px;background:#E31937;order:2}
+#s5 .cred>span{order:3}
+#s5 .num{color:rgba(255,255,255,.7)}
+@media (prefers-reduced-motion:no-preference){#s5 h2{animation:s5-fade 1s backwards}
+#s5 .vol img{animation:s5-up .9s ease-out backwards}
+#s5 .vol img:nth-child(2){animation-delay:0.1s}
+#s5 .vol img:nth-child(3){animation-delay:0.2s}
+#s5 .vol img:nth-child(4){animation-delay:0.3s}
+#s5 .vol img:nth-child(5){animation-delay:0.4s}
+#s5 .vol img:nth-child(6){animation-delay:0.5s}
+#s5 .cred{animation:s5-fromL 1s .3s backwards}}
+/* ===== slide 6 (version D) ===== */
+#s6,#s6 *{box-sizing:border-box;margin:0;padding:0}
+#s6{width:1280px;height:720px;overflow:hidden}
+#s6{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s6{position:relative;width:1280px;height:720px;overflow:hidden}
+#s6 a{color:inherit;text-decoration:none;cursor:pointer}
+#s6 img{display:block}
+#s6 b,#s6 strong{font-weight:600}
+#s6 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s6 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s6 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s6 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s6-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s6-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s6-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s6-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s6-fade{from{opacity:0}}
+@keyframes s6-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s6-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s6-grow{from{transform:scaleX(0)}}
+@keyframes s6-growY{from{transform:scaleY(0)}}
+@keyframes s6-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s6-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s6-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s6-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s6-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s6{background:#F2EFE9;color:#111}
+#s6 h2{position:absolute;left:64px;top:46px;font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1}
+#s6 .main{position:absolute;left:64px;top:140px;width:770px;transform:rotate(-1.4deg)}
+#s6 .main img{width:100%;border:10px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+#s6 .pile{position:absolute;left:860px;top:120px;width:330px;height:440px}
+#s6 .pile a{position:absolute;width:260px;background:#fff;padding:7px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+#s6 .pile img{width:100%}
+#s6 .pile a:nth-child(1){left:0;top:0;transform:rotate(3deg)}
+#s6 .pile a:nth-child(2){left:60px;top:150px;transform:rotate(-2.5deg)}
+#s6 .pile a:nth-child(3){left:10px;top:300px;transform:rotate(2deg)}
+#s6 .hand{position:absolute;left:870px;top:590px;font-family:Caveat,cursive;font-size:30px;color:#E31937;transform:rotate(-3deg);white-space:nowrap}
+#s6 .mots{position:absolute;left:64px;top:590px;display:flex;align-items:center;gap:36px;border-top:1.5px solid #111;padding-top:20px;width:770px}
+#s6 .lp{height:40px;width:auto}
+#s6 .mots b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+#s6 .d{color:#555}
+#s6 .num{color:#555}
+@media (prefers-reduced-motion:no-preference){#s6 h2{animation:s6-fade 1s backwards}
+#s6 .main{animation:s6-tilt 1.1s ease-out backwards}
+#s6 .pile a{animation:s6-tilt 1s ease-out backwards}
+#s6 .pile a:nth-child(1){animation-delay:.4s}
+#s6 .pile a:nth-child(2){animation-delay:.6s}
+#s6 .pile a:nth-child(3){animation-delay:.8s}
+#s6 .hand{animation:s6-fade 1s 1.4s backwards}
+#s6 .mots{animation:s6-fade 1s .9s backwards}}
+/* ===== slide 7 (version C) ===== */
+#s7,#s7 *{box-sizing:border-box;margin:0;padding:0}
+#s7{width:1280px;height:720px;overflow:hidden}
+#s7{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+#s7{position:relative;width:1280px;height:720px;overflow:hidden}
+#s7 a{color:inherit;text-decoration:none;cursor:pointer}
+#s7 img{display:block}
+#s7 b,#s7 strong{font-weight:600}
+#s7 .num{position:absolute;right:34px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;z-index:30}
+#s7 .iut{position:absolute;top:22px;right:34px;height:24px;z-index:30}
+#s7 .iut.card{background:rgba(255,255,255,.93);border-radius:8px;padding:4px 8px;height:32px}
+#s7 .glass{position:absolute;left:16px;bottom:16px;z-index:10;color:#fff;font-weight:600;font-size:14px;line-height:1;padding:9px 16px;border-radius:999px;
+  background:rgba(23,26,32,.30);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+@keyframes s7-up{from{opacity:0;transform:translateY(48px)}}
+@keyframes s7-down{from{opacity:0;transform:translateY(-48px)}}
+@keyframes s7-fromL{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s7-fromR{from{opacity:0;transform:translateX(90px)}}
+@keyframes s7-fade{from{opacity:0}}
+@keyframes s7-zoomIn{from{opacity:0;transform:scale(1.08)}}
+@keyframes s7-zoomOut{from{opacity:0;transform:scale(.92)}}
+@keyframes s7-grow{from{transform:scaleX(0)}}
+@keyframes s7-growY{from{transform:scaleY(0)}}
+@keyframes s7-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s7-wipeU{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes s7-pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes s7-tilt{from{opacity:0;transform:translateY(40px) rotate(0deg)}}
+@keyframes s7-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
+#s7 .sh .glass{left:18px;bottom:-15px;background:rgba(23,26,32,.62)}
+#s7{background:#171A20;color:#fff}
+#s7>*{z-index:2}
+#s7 h2{position:absolute;right:64px;top:72px;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;text-align:right}
+#s7 h2 span{background:linear-gradient(#E31937,#E31937) 0 100%/100% 5px no-repeat;padding-bottom:10px;display:inline-block}
+#s7 .stage{position:absolute;left:0;right:0;top:190px;height:420px;perspective:1500px}
+#s7 .sh{position:absolute;display:block}
+#s7 .sh img{width:100%;border-radius:14px;box-shadow:0 26px 60px rgba(0,0,0,.65)}
+#s7 .co{left:30px;top:90px;width:290px;transform:rotateY(24deg)}
+#s7 .ix{left:340px;top:10px;width:600px;z-index:3}
+#s7 .ro{left:960px;top:90px;width:290px;transform:rotateY(-24deg)}
+#s7 .num{color:rgba(255,255,255,.7)}
+@media (prefers-reduced-motion:no-preference){#s7 h2{animation:s7-fade 1s backwards}
+#s7 .ix{animation:s7-up 1.1s ease-out backwards}
+#s7 .co{animation:s7-fromL 1.1s .3s ease-out backwards}
+#s7 .ro{animation:s7-fromR 1.1s .3s ease-out backwards}}
+/* ===== slide 8 (version H) ===== */
+#s8,#s8 *{box-sizing:border-box;margin:0;padding:0}
+#s8{width:1280px;height:720px;overflow:hidden;background:#000}
+#s8{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s8 a{color:inherit;text-decoration:none;display:block;cursor:pointer}
+#s8 img{display:block}
+#s8{position:relative;width:1280px;height:720px;overflow:hidden;color:#fff}
+#s8>*{position:absolute;z-index:2}
+#s8 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s8 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s8 .li img{height:24px;width:auto}
+#s8 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.6;z-index:30}
+#s8 .t{left:44px;top:84px;font-size:46px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap;z-index:5}
+#s8 .cap{overflow:hidden}
+#s8 .cap img{width:100%}
+#s8 .mono{font-family:"SF Mono",Menlo,Monaco,Consolas,monospace}
+#s8 .photo::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(23,26,32,.84),rgba(23,26,32,.93)),url(../img/presentation.jpg) center/cover}
+@keyframes s8-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s8-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s8-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s8-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s8-fade{from{opacity:0}}
+@keyframes s8-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s8-growy{from{transform:scaleY(0)}}
+@keyframes s8-growx{from{transform:scaleX(0)}}
+@keyframes s8-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s8-wipeu{from{clip-path:inset(100% 0 0 0)}}
+#s8{background:#000}
+#s8 .br{left:1018px;width:14px;border:3px solid #fff;border-left:0;border-radius:0 9px 9px 0;transform-origin:50% 0}
+#s8 .lb{left:1048px;width:200px;display:flex;flex-direction:column;justify-content:center}
+#s8 .lb b{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s8 .lb span{font-size:14px;color:rgba(255,255,255,.62);line-height:1.3;margin-top:2px}
+@media (prefers-reduced-motion:no-preference){#s8 .cap{animation:s8-wipe 1.1s cubic-bezier(.3,.7,.3,1) backwards}
+#s8 .br{animation:s8-growy .8s cubic-bezier(.3,.7,.3,1) backwards}
+#s8 .lb{animation:s8-fade .8s backwards}
+#s8 .b1,#s8 .l1{animation-delay:.9s}
+#s8 .b2,#s8 .l2{animation-delay:1.2s}
+#s8 .b3,#s8 .l3{animation-delay:1.5s}
+#s8 .l1{animation-delay:1.2s}
+#s8 .l2{animation-delay:1.5s}
+#s8 .l3{animation-delay:1.8s}
+#s8 .t{animation:s8-fade 1s backwards}}
+/* ===== slide 9 (version I) ===== */
+#s9,#s9 *{box-sizing:border-box;margin:0;padding:0}
+#s9{width:1280px;height:720px;overflow:hidden;background:#000}
+#s9{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s9 a{color:inherit;text-decoration:none;display:block;cursor:pointer}
+#s9 img{display:block}
+#s9{position:relative;width:1280px;height:720px;overflow:hidden;color:#fff}
+#s9>*{position:absolute;z-index:2}
+#s9 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s9 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s9 .li img{height:24px;width:auto}
+#s9 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.6;z-index:30}
+#s9 .t{left:44px;top:84px;font-size:46px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap;z-index:5}
+#s9 .cap{overflow:hidden}
+#s9 .cap img{width:100%}
+#s9 .mono{font-family:"SF Mono",Menlo,Monaco,Consolas,monospace}
+@keyframes s9-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s9-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s9-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s9-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s9-fade{from{opacity:0}}
+@keyframes s9-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s9-growy{from{transform:scaleY(0)}}
+@keyframes s9-growx{from{transform:scaleX(0)}}
+@keyframes s9-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s9-wipeu{from{clip-path:inset(100% 0 0 0)}}
+#s9{background:#171A20}
+#s9 .t span{background:linear-gradient(#E31937,#E31937) 0 100%/100% 5px no-repeat;padding-bottom:10px;display:inline-block}
+#s9 .gl{left:44px;top:196px;width:230px;height:405.1px;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+#s9 .gl li{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s9 .cap{left:300px;top:196px;width:980px;height:405.1px;border-radius:20px 0 0 20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#s9 .cap img{width:980px;margin-top:-33.8px;filter:invert(1) hue-rotate(180deg)}
+#s9 .hd9{position:absolute;left:40.3px;top:27.2px;width:939.7px;height:35.9px;background:#2a2e35;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:15.2px;color:#fff;z-index:2}
+#s9 .hd9 span{position:absolute;top:0;line-height:35.9px;white-space:nowrap}
+#s9 .bx9{position:absolute;left:567.9px;top:61px;width:155.7px;height:32.7px;border:5px solid #ff0000;z-index:3}
+@media (prefers-reduced-motion:no-preference){@keyframes s9-name{from{opacity:0;transform:translateX(-28px)}}
+#s9 .gl li{animation:s9-name .6s cubic-bezier(.3,.7,.3,1) backwards}
+#s9 .gl li:nth-child(1){animation-delay:.3s}
+#s9 .gl li:nth-child(2){animation-delay:.4s}
+#s9 .gl li:nth-child(3){animation-delay:.5s}
+#s9 .gl li:nth-child(4){animation-delay:.6s}
+#s9 .gl li:nth-child(5){animation-delay:.7s}
+#s9 .gl li:nth-child(6){animation-delay:.8s}
+#s9 .gl li:nth-child(7){animation-delay:.9s}
+#s9 .gl li:nth-child(8){animation-delay:1.0s}
+#s9 .gl li:nth-child(9){animation-delay:1.1s}
+#s9 .cap{animation:s9-right 1.1s cubic-bezier(.3,.7,.3,1) backwards}
+#s9 .t{animation:s9-fade 1s backwards}}
+/* ===== slide 10 (version C) ===== */
+#s10,#s10 *{box-sizing:border-box;margin:0;padding:0}
+#s10{width:1280px;height:720px;overflow:hidden;background:#000}
+#s10{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s10 a{color:inherit;text-decoration:none;display:block}
+#s10 img{display:block}
+#s10{position:relative;width:1280px;height:720px;overflow:hidden}
+#s10>*{position:absolute;z-index:2}
+#s10 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s10 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s10 .li img{height:24px;width:auto}
+#s10 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s10 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s10 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s10 .fl{font-size:14px;line-height:1.35}
+#s10 .img{overflow:hidden;border-radius:20px}
+#s10 .img img,#s10 .pg img{width:100%;height:100%}
+#s10 .pg{overflow:hidden}
+#s10 .wh{background:#fff}
+#s10 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s10 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s10 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s10-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s10-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s10-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s10-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s10-fade{from{opacity:0}}
+@keyframes s10-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s10-grow{from{width:0}}
+@keyframes s10-growy{from{transform:scaleY(0)}}
+@keyframes s10-growx{from{transform:scaleX(0)}}
+@keyframes s10-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s10-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s10-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s10-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s10-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s10-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s10-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s10{background:#171A20;color:#fff;--mu:rgba(255,255,255,.7);--rd:#E31937;--ln:rgba(255,255,255,.28)}
+#s10 .t{left:44px;top:96px}
+#s10 .row{left:44px;top:184px;width:1192px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+#s10 .f .fn{font-size:36px}
+#s10 .f::after{content:"";display:block;width:64px;height:3px;background:var(--rd);margin-top:12px}
+#s10 .fl{color:var(--mu);margin-top:12px;max-width:340px}
+#s10 .cap{left:190px;top:372px;width:900px;height:303px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:no-preference){#s10 .f{animation:s10-down .9s cubic-bezier(.3,.7,.3,1) backwards}
+#s10 .f:nth-child(2){animation-delay:.2s}
+#s10 .f:nth-child(3){animation-delay:.4s}
+#s10 .cap{animation:s10-up 1.1s .5s cubic-bezier(.3,.7,.3,1) backwards}}
+/* ===== slide 11 (version C) ===== */
+#s11,#s11 *{box-sizing:border-box;margin:0;padding:0}
+#s11{width:1280px;height:720px;overflow:hidden;background:#000}
+#s11{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s11 a{color:inherit;text-decoration:none;display:block}
+#s11 img{display:block}
+#s11{position:relative;width:1280px;height:720px;overflow:hidden}
+#s11>*{position:absolute;z-index:2}
+#s11 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s11 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s11 .li img{height:24px;width:auto}
+#s11 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s11 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s11 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s11 .fl{font-size:14px;line-height:1.35}
+#s11 .img{overflow:hidden;border-radius:20px}
+#s11 .img img,#s11 .pg img{width:100%;height:100%}
+#s11 .pg{overflow:hidden}
+#s11 .wh{background:#fff}
+#s11 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s11 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s11 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s11-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s11-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s11-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s11-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s11-fade{from{opacity:0}}
+@keyframes s11-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s11-grow{from{width:0}}
+@keyframes s11-growy{from{transform:scaleY(0)}}
+@keyframes s11-growx{from{transform:scaleX(0)}}
+@keyframes s11-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s11-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s11-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s11-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s11-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s11-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s11-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s11{background:#171A20;color:#fff;--mu:rgba(255,255,255,.7);--rd:#E31937;--ln:rgba(255,255,255,.28)}
+#s11 .ol{list-style:none}
+#s11 .ol li{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s11 .ol li i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--rd);width:26px}
+#s11 .t{left:44px;top:96px}
+#s11 .cap{left:44px;top:190px;width:700px;height:320px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#s11 .ol{left:800px;top:178px;width:436px;height:480px;display:flex;flex-direction:column;justify-content:space-between}
+#s11 .ol li{padding-bottom:10px;position:relative}
+#s11 .ol li::after{content:"";position:absolute;left:44px;bottom:0;width:48px;height:3px;background:var(--rd)}
+@media (prefers-reduced-motion:no-preference){#s11 .cap{animation:s11-left 1.1s cubic-bezier(.3,.7,.3,1) backwards}
+#s11 .ol li{animation:s11-right .8s cubic-bezier(.3,.7,.3,1) backwards}
+#s11 .ol li:nth-child(2){animation-delay:.1s}
+#s11 .ol li:nth-child(3){animation-delay:.2s}
+#s11 .ol li:nth-child(4){animation-delay:.3s}
+#s11 .ol li:nth-child(5){animation-delay:.4s}
+#s11 .ol li:nth-child(6){animation-delay:.5s}
+#s11 .ol li:nth-child(7){animation-delay:.6s}
+#s11 .ol li:nth-child(8){animation-delay:.7s}}
+/* ===== slide 12 (version C) ===== */
+#s12,#s12 *{box-sizing:border-box;margin:0;padding:0}
+#s12{width:1280px;height:720px;overflow:hidden;background:#000}
+#s12{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s12 a{color:inherit;text-decoration:none;display:block}
+#s12 img{display:block}
+#s12{position:relative;width:1280px;height:720px;overflow:hidden}
+#s12>*{position:absolute;z-index:2}
+#s12 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s12 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s12 .li img{height:24px;width:auto}
+#s12 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s12 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s12 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s12 .fl{font-size:14px;line-height:1.35}
+#s12 .img{overflow:hidden;border-radius:20px}
+#s12 .img img,#s12 .pg img{width:100%;height:100%}
+#s12 .pg{overflow:hidden}
+#s12 .wh{background:#fff}
+#s12 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s12 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s12 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s12-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s12-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s12-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s12-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s12-fade{from{opacity:0}}
+@keyframes s12-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s12-grow{from{width:0}}
+@keyframes s12-growy{from{transform:scaleY(0)}}
+@keyframes s12-growx{from{transform:scaleX(0)}}
+@keyframes s12-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s12-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s12-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s12-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s12-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s12-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s12-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s12{background:#171A20;color:#fff;--mu:rgba(255,255,255,.7);--rd:#E31937;--ln:rgba(255,255,255,.28)}
+#s12 .t{left:44px;top:96px}
+#s12 .col{left:44px;top:200px;width:350px;height:462px;display:flex;flex-direction:column;justify-content:space-between}
+#s12 .f::after{content:"";display:block;width:64px;height:3px;background:var(--rd);margin-top:12px}
+#s12 .fl{color:var(--mu);margin-top:4px}
+#s12 .cap{left:430px;top:200px;width:806px;height:285px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#s12 .pgs{left:430px;top:510px;display:flex;gap:16px}
+#s12 .pg{width:114px;height:152px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#s12 .pg img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media (prefers-reduced-motion:no-preference){#s12 .cap{animation:s12-zoom 1.3s cubic-bezier(.3,.7,.3,1) backwards}
+#s12 .f{animation:s12-down .9s cubic-bezier(.3,.7,.3,1) backwards}
+#s12 .f:nth-child(1){animation-delay:.3s}
+#s12 .f:nth-child(2){animation-delay:.5s}
+#s12 .f:nth-child(3){animation-delay:.7s}
+#s12 .pg{animation:s12-up .8s cubic-bezier(.3,.7,.3,1) backwards}
+#s12 .pg:nth-child(1){animation-delay:.7s}
+#s12 .pg:nth-child(2){animation-delay:.8s}
+#s12 .pg:nth-child(3){animation-delay:.9s}
+#s12 .pg:nth-child(4){animation-delay:1s}
+#s12 .pg:nth-child(5){animation-delay:1.1s}}
+/* ===== slide 13 (version D) ===== */
+#s13,#s13 *{box-sizing:border-box;margin:0;padding:0}
+#s13{width:1280px;height:720px;overflow:hidden;background:#000}
+#s13{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s13 a{color:inherit;text-decoration:none;display:block}
+#s13 img{display:block}
+#s13{position:relative;width:1280px;height:720px;overflow:hidden}
+#s13>*{position:absolute;z-index:2}
+#s13 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s13 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s13 .li img{height:24px;width:auto}
+#s13 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s13 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s13 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s13 .fl{font-size:14px;line-height:1.35}
+#s13 .img{overflow:hidden;border-radius:20px}
+#s13 .img img,#s13 .pg img{width:100%;height:100%}
+#s13 .pg{overflow:hidden}
+#s13 .wh{background:#fff}
+#s13 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s13 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s13 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s13-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s13-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s13-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s13-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s13-fade{from{opacity:0}}
+@keyframes s13-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s13-grow{from{width:0}}
+@keyframes s13-growy{from{transform:scaleY(0)}}
+@keyframes s13-growx{from{transform:scaleX(0)}}
+@keyframes s13-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s13-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s13-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s13-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s13-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s13-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s13-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s13{background:#F2EFE9;color:#0a0a0a;--mu:rgba(10,10,10,.6);--rd:#E31937;--ln:rgba(10,10,10,.25)}
+#s13 .num{color:#0a0a0a}
+#s13 .t{left:56px;top:92px}
+#s13 .hl{left:56px;top:170px;font-size:14px;color:var(--mu)}
+#s13 .hl b{font-weight:600;color:#0a0a0a}
+#s13 .vl{left:640px;top:214px;width:1px;height:380px;background:var(--ln)}
+#s13 .c{width:536px}
+#s13 .c .nm{font-size:30px;font-weight:500;letter-spacing:-.03em}
+#s13 .c .g{font-size:74px;font-weight:600;letter-spacing:-.05em;line-height:1.05;margin-top:4px}
+#s13 .c .sh{color:var(--mu);margin-bottom:14px}
+#s13 .c .bar{display:flex;height:26px;margin-bottom:16px;border-radius:6px;overflow:hidden}
+#s13 .c .bar i{display:block;height:100%;margin-right:2px}
+#s13 .c .ln{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--ln)}
+#s13 .c .ln u{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+#s13 .co{left:56px;top:214px;width:524px}
+#s13 .cd{left:700px;top:214px}
+#s13 .cd .g{color:var(--rd)}
+#s13 .who{left:56px;top:600px;display:flex;align-items:center;gap:16px}
+#s13 .who .av{width:72px;height:72px}
+#s13 .who b{display:block;font-weight:600}
+#s13 .who span{color:var(--mu)}
+#s13 .note{left:840px;top:608px;font-family:"Caveat",cursive;font-size:30px;line-height:1;color:var(--rd);transform:rotate(-2deg)}
+@media (prefers-reduced-motion:no-preference){#s13 .co{animation:s13-up 1s cubic-bezier(.3,.7,.3,1) backwards}
+#s13 .cd{animation:s13-up 1s .3s cubic-bezier(.3,.7,.3,1) backwards}
+#s13 .co .bar,#s13 .cd .bar{animation:s13-wipe 1.5s .8s cubic-bezier(.6,0,.2,1) backwards}
+#s13 .vl{animation:s13-wipey 1s .3s backwards}
+#s13 .who{animation:s13-fade 1s .9s backwards}
+#s13 .note{animation:s13-fade .9s 1.6s backwards}}
+/* ===== slide 14 (version C) ===== */
+#s14,#s14 *{box-sizing:border-box;margin:0;padding:0}
+#s14{width:1280px;height:720px;overflow:hidden;background:#000}
+#s14{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s14 a{color:inherit;text-decoration:none;display:block}
+#s14 img{display:block}
+#s14{position:relative;width:1280px;height:720px;overflow:hidden}
+#s14>*{position:absolute;z-index:2}
+#s14 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s14 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s14 .li img{height:24px;width:auto}
+#s14 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s14 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s14 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s14 .fl{font-size:14px;line-height:1.35}
+#s14 .img{overflow:hidden;border-radius:20px}
+#s14 .img img,#s14 .pg img{width:100%;height:100%}
+#s14 .pg{overflow:hidden}
+#s14 .wh{background:#fff}
+#s14 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s14 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s14 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s14-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s14-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s14-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s14-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s14-fade{from{opacity:0}}
+@keyframes s14-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s14-grow{from{width:0}}
+@keyframes s14-growy{from{transform:scaleY(0)}}
+@keyframes s14-growx{from{transform:scaleX(0)}}
+@keyframes s14-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s14-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s14-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s14-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s14-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s14-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s14-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s14{background:#171A20;color:#fff;--mu:rgba(255,255,255,.7);--rd:#E31937;--ln:rgba(255,255,255,.28)}
+#s14 .t{left:44px;top:96px}
+#s14 .cap{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+#s14 .roi{left:44px;top:170px;width:1192px;height:110px;border-top:1px solid var(--ln)}
+#s14 .roi .o,#s14 .roi .d{position:absolute;top:34px;font-size:50px;font-weight:600;letter-spacing:-.05em;line-height:1}
+#s14 .roi .d{right:0;color:#E31937;text-align:right}
+#s14 .roi .cap{position:absolute;top:12px;left:0}
+#s14 .roi .nm{position:absolute;top:92px;font-size:14px;font-weight:600}
+#s14 .pay{left:44px;top:296px;width:1192px;height:150px;border-top:1px solid var(--ln)}
+#s14 .pay .cap{position:absolute;top:12px;left:0}
+#s14 .pay .ln{position:absolute;left:0;height:12px;border-radius:6px}
+#s14 .pay .ln.o{top:52px;background:#fff;width:149px}
+#s14 .pay .ln.d{top:86px;background:#E31937;width:1092px}
+#s14 .pay .vl{position:absolute;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1}
+#s14 .mt{position:absolute;top:112px;width:1px;height:8px;background:rgba(255,255,255,.4)}
+#s14 .ml{position:absolute;top:124px;font-size:12px;color:var(--mu);transform:translateX(-50%)}
+#s14 .inv{left:44px;top:462px;width:1192px;height:140px;border-top:1px solid var(--ln)}
+#s14 .inv .cap{position:absolute;top:12px;left:0}
+#s14 .inv .b{position:absolute;height:40px;border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:30px;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+#s14 .inv .b.o{top:44px;width:294px;background:#fff;color:#0a0a0a}
+#s14 .inv .b.d{top:92px;width:1192px;background:#E31937;color:#fff}
+#s14 .reco{left:44px;top:632px;display:flex;align-items:center;gap:16px;font-size:30px;font-weight:500;letter-spacing:-.03em}
+#s14 .reco::before{content:"";width:32px;height:3px;background:#E31937}
+@media (prefers-reduced-motion:no-preference){#s14 .roi .o{animation:s14-left .9s cubic-bezier(.3,.7,.3,1) backwards}
+#s14 .roi .d{animation:s14-right .9s .2s cubic-bezier(.3,.7,.3,1) backwards}
+#s14 .pay .ln.o{animation:s14-wipe 1s .6s cubic-bezier(.6,0,.2,1) backwards}
+#s14 .pay .ln.d{animation:s14-wipe 1.6s .9s cubic-bezier(.6,0,.2,1) backwards}
+#s14 .pay .vl,#s14 .mt,#s14 .ml{animation:s14-fade .8s 1.4s backwards}
+#s14 .inv .b.o{animation:s14-wipe 1s 1.2s cubic-bezier(.6,0,.2,1) backwards}
+#s14 .inv .b.d{animation:s14-wipe 1.4s 1.4s cubic-bezier(.6,0,.2,1) backwards}
+#s14 .reco{animation:s14-up .9s 1.9s cubic-bezier(.3,.7,.3,1) backwards}}
+/* ===== slide 15 (version B) ===== */
+#s15,#s15 *{box-sizing:border-box;margin:0;padding:0}
+#s15{width:1280px;height:720px;overflow:hidden;background:#000}
+#s15{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s15 a{color:inherit;text-decoration:none;display:block}
+#s15 img{display:block}
+#s15{position:relative;width:1280px;height:720px;overflow:hidden}
+#s15>*{position:absolute;z-index:2}
+#s15 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s15 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s15 .li img{height:24px;width:auto}
+#s15 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s15 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s15 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s15 .fl{font-size:14px;line-height:1.35}
+#s15 .img{overflow:hidden;border-radius:20px}
+#s15 .img img,#s15 .pg img{width:100%;height:100%}
+#s15 .pg{overflow:hidden}
+#s15 .wh{background:#fff}
+#s15 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s15 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s15 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s15-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s15-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s15-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s15-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s15-fade{from{opacity:0}}
+@keyframes s15-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s15-grow{from{width:0}}
+@keyframes s15-growy{from{transform:scaleY(0)}}
+@keyframes s15-growx{from{transform:scaleX(0)}}
+@keyframes s15-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s15-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s15-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s15-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s15-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s15-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s15-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s15{background:#fff;color:#171A20;--mu:#5C5E62;--rd:#E31937;--ln:#dcdde0}
+#s15 .num{color:#171A20}
+#s15 .vt{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s15 .vf{display:flex;gap:44px;margin-top:16px}
+#s15 .vn{font-size:50px;font-weight:500;letter-spacing:-.045em;line-height:1}
+#s15 .fl{margin-top:6px;max-width:260px}
+#s15 .t{left:44px;top:96px}
+#s15 .vs{left:44px;top:186px;width:580px;height:480px;display:flex;flex-direction:column}
+#s15 .voie{flex:1;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--ln)}
+#s15 .voie:last-child{border-bottom:1px solid var(--ln)}
+#s15 .vt::before{content:"";display:block;width:26px;height:3px;background:var(--rd);margin-bottom:12px}
+#s15 .fl{color:var(--mu)}
+#s15 .card{left:680px;top:186px;width:556px;height:397px;box-shadow:0 22px 48px rgba(23,26,32,.16)}
+#s15 .card img{object-fit:cover}
+#s15 .card .glass{position:absolute;left:20px;bottom:20px}
+@media (prefers-reduced-motion:no-preference){#s15 .voie{animation:s15-left .9s cubic-bezier(.3,.7,.3,1) backwards}
+#s15 .voie:nth-child(2){animation-delay:.25s}
+#s15 .card{animation:s15-wipe 1.2s .3s cubic-bezier(.6,0,.2,1) backwards}}
+/* ===== slide 16 (version A) ===== */
+#s16,#s16 *{box-sizing:border-box;margin:0;padding:0}
+#s16{width:1280px;height:720px;overflow:hidden;background:#000}
+#s16{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased}
+#s16 a{color:inherit;text-decoration:none;display:block}
+#s16 img{display:block}
+#s16{position:relative;width:1280px;height:720px;overflow:hidden}
+#s16>*{position:absolute;z-index:2}
+#s16 .lt{left:40px;top:18px;width:44px;height:56px;object-view-box:inset(5% 15% 5% 15%)}
+#s16 .li{right:44px;top:32px;height:32px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.92)}
+#s16 .li img{height:24px;width:auto}
+#s16 .num{right:44px;bottom:22px;font-size:12px;font-weight:600;letter-spacing:.16em;opacity:.5;z-index:5}
+#s16 .t{font-size:50px;font-weight:600;letter-spacing:-.035em;line-height:1.06;white-space:nowrap}
+#s16 .fn{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+#s16 .fl{font-size:14px;line-height:1.35}
+#s16 .img{overflow:hidden;border-radius:20px}
+#s16 .img img,#s16 .pg img{width:100%;height:100%}
+#s16 .pg{overflow:hidden}
+#s16 .wh{background:#fff}
+#s16 .glass{display:inline-block;padding:9px 18px;border-radius:999px;color:#fff;font-weight:600;font-size:14px;line-height:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 1px 1px 1px rgba(255,255,255,.45),0 4px 18px rgba(0,0,0,.18)}
+#s16 .av{border-radius:50%;overflow:hidden;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:12px;font-weight:600}
+#s16 .av img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){@keyframes s16-up{from{opacity:0;transform:translateY(44px)}}
+@keyframes s16-down{from{opacity:0;transform:translateY(-44px)}}
+@keyframes s16-left{from{opacity:0;transform:translateX(-90px)}}
+@keyframes s16-right{from{opacity:0;transform:translateX(90px)}}
+@keyframes s16-fade{from{opacity:0}}
+@keyframes s16-zoom{from{opacity:0;transform:scale(1.07)}}
+@keyframes s16-grow{from{width:0}}
+@keyframes s16-growy{from{transform:scaleY(0)}}
+@keyframes s16-growx{from{transform:scaleX(0)}}
+@keyframes s16-wipe{from{clip-path:inset(0 100% 0 0)}}
+@keyframes s16-wipey{from{clip-path:inset(0 0 100% 0)}}
+@keyframes s16-wipeu{from{clip-path:inset(100% 0 0 0)}}
+@keyframes s16-open{from{clip-path:inset(0 50% 0 50%)}}
+@keyframes s16-drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes s16-tilt{from{opacity:0;transform:translateY(40px) rotate(6deg)}}
+@keyframes s16-draw{from{stroke-dashoffset:var(--len,1000)}}}
+#s16{background:#000;color:#fff;--mu:rgba(255,255,255,.62);--rd:#E31937;--ln:rgba(255,255,255,.22)}
+#s16 .iris{left:0;top:0;width:1280px;height:720px;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),transparent var(--ouv),#0a0a0a var(--ouv))}
+#s16 .lt,#s16 .li{z-index:6}
+#s16 .tx{z-index:5}
+#s16 .num{display:none}
+#s16 .tx{left:0;width:1280px;top:306px;text-align:center;font-size:96px;font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:#fff}
+#s16 .rd{left:608px;top:430px;width:64px;height:4px;background:#E31937;z-index:5}
+@media (prefers-reduced-motion:no-preference){@keyframes s16-iris{from{--ouv:1100px}to{--ouv:0px}}
+#s16 .iris{animation:s16-iris 2.4s 1.6s cubic-bezier(.6,0,.2,1) forwards}
+#s16 .tx{animation:s16-fade 1s .3s backwards}
+#s16 .rd{animation:s16-grow .8s .6s backwards}}
+#s16{overflow:visible!important}
+#s16 .iris{left:-4000px!important;top:-4000px!important;width:9280px!important;height:8720px!important}
+</style>
+</head>
+<body>
+<div class="zone-rail"></div>
+<nav class="rail" aria-label="Sommaire">
+  <a class="logo" href="#s1" aria-label="Retour à la couverture"><img src="../assets/logos/tesla-logo.png" alt="Tesla"></a>
+  <div class="liens"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a><a href="#s14">14</a><a href="#s15">15</a><a href="#s16">16</a></div>
+  <div class="bar"><i></i></div>
+</nav>
+
+<div class="zs" id="w1" data-id="s1" style="background:#000">
+<div class="zscene"><section id="s1" class="sl"><img class="iut card" src="../assets/logos/logo-iut.png" alt="IUT"><div class="bar"></div><h1>Projet numérique Tesla</h1><p class="court">Du flyer au PGI, trois missions autour du Roadster</p><div class="ph"></div><div class="sig"><div class="r">R5.MDEE.10 Ressources et culture numériques appliquées au MDEE · M. Aït Taleb</div><div class="a">Romane Da Silva, Yoan Bailleul &amp; Sofian Chtioui · BUT 3 TC MDEE, IUT de Roubaix · Janvier 2027</div></div><div class="num">1 / 16</div></section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:30">Bonjour à tous. Aujourd'hui, nous allons vous présenter notre projet numérique autour de Tesla.
+
+Nous avons choisi de travailler sur le Roadster de deuxième génération. Tout au long de cette présentation, nous allons revenir sur les différentes étapes du projet, les outils que nous avons utilisés et surtout les réalisations que nous avons produites.
+
+Vous retrouverez également les documents et les sources directement accessibles depuis les slides.</div>
+</div>
+<div class="zs" id="w2" data-id="s2" style="background:#000">
+<div class="zscene"><section id="s2" class="sl"><img class="iut card" src="../assets/logos/logo-iut.png" alt="IUT"><div class="ph"><i></i></div><h2>Trois missions, un même produit</h2><div class="cols"><div class="col"><b>Communiquer</b><span>Mission 1 : flyer, dépliant, Prezi, site vitrine</span></div><div class="col"><b>Analyser</b><span>Mission 2 : base Excel, dossier d'information</span></div><div class="col"><b>Décider</b><span>Mission 3 : étude d'un PGI pour Tesla France</span></div></div><div class="num">2 / 16</div></section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:40">Notre projet s'organise autour de trois grandes missions.
+
+La première consiste à communiquer autour du produit, avec différents supports de communication.
+
+La deuxième porte sur l'analyse, avec notamment une base de données Excel regroupant quatorze concurrents, mais aussi un dossier d'information destiné aux salariés.
+
+Enfin, la troisième mission consiste à prendre une décision : nous avons étudié l'intérêt pour Tesla France de mettre en place un PGI, autrement dit un progiciel de gestion intégré.
+
+Les trois missions sont donc liées et tournent toutes autour du même projet. On commence avec Romane pour la première mission.</div>
+</div>
+<div class="zs" id="w3" data-id="s3" style="background:#F2EFE9">
+<div class="zscene"><section id="s3" class="sl"><img class="iut" src="../assets/logos/logo-iut.png" alt="IUT"><h2>Mission 1 : qui a fait quoi, avec quel outil</h2><div class="rows"><div class="row"><img class="lg" src="../assets/logos/canva.svg" alt=""><b>Flyer recto-verso</b><img class="face" src="../assets/equipe/yoan.jpg" alt="Yoan"></div><div class="row"><img class="lg" src="../assets/logos/canva.svg" alt=""><b>Dépliant, six volets</b><img class="face" src="../assets/equipe/romane.jpg" alt="Romane"></div><div class="row"><img class="lg" src="../assets/logos/prezi.svg" alt=""><b>Présentation animée</b><img class="face" src="../assets/equipe/sofian.jpg" alt="Sofian Chtioui"></div><div class="row"><img class="lg" src="../assets/logos/logo-claude.svg" alt=""><b>Site vitrine, trois pages</b><img class="face" src="../assets/equipe/sofian.jpg" alt="Sofian Chtioui"></div></div><a class="d1 " href="../docs/Repartition-des-taches.pdf" target="_blank"><img src="../assets/captures/repartition-1.png" alt="Répartition des tâches"></a><a class="d2 " href="../docs/Tesla.pdf" target="_blank"><img src="../assets/captures/synthese-1.png" alt="Synthèse de présentation"></a><div class="hand">chacun son outil</div><div class="num">3 / 16</div></section></div>
+<div class="notes" data-orateur="Romane" data-duree="0:50">Pour cette première mission, nous devions choisir une entreprise et promouvoir l'un de ses produits à travers différents supports numériques.
+
+Nous avons donc choisi Tesla et son Roadster.
+
+Au niveau de l'organisation, Sofian était responsable du groupe, tandis que Yoan et moi avions le rôle d'assistants.
+
+Pour la répartition du travail, Yoan s'est occupé du flyer et j'ai réalisé le dépliant, tous les deux sur Canva.
+
+De son côté, Sofian a créé la présentation Prezi ainsi que le site vitrine avec Claude.
+
+On va maintenant vous montrer plus précisément chacune de ces réalisations.</div>
+</div>
+<div class="zs" id="w4" data-id="s4" style="background:#000">
+<div class="zscene"><section id="s4" class="sl"><img class="iut card" src="../assets/logos/logo-iut.png" alt="IUT"><h2>Le flyer, une offre à 5 %</h2><div class="grp"><a class="fl" href="../docs/Flyer-Canva-Yoan.pdf" target="_blank"><img class="f1" src="../assets/captures/flyer-recto.jpg" alt="Flyer recto"><img class="f2" src="../assets/captures/flyer-verso.jpg" alt="Flyer verso"></a><div class="info "><img class="cv" src="../assets/logos/canva.svg" alt="Canva"><div class="it"><b class="v">Recto-verso</b><span class="d">Accroche et visuel, puis quatre atouts</span></div><div class="it"><b class="v big">-5 %</b><span class="d">sur présentation du flyer</span></div><div class="it"><b class="v">Yoan</b><span class="d">Réalisation sur Canva</span></div></div></div><div class="num">4 / 16</div></section></div>
+<div class="notes" data-orateur="Yoan" data-duree="0:45">Je vais commencer par le flyer que j'ai réalisé sur Canva.
+
+L'objectif était de créer une publicité assez sobre, qui pourrait être distribuée à la sortie des magasins, avec une réduction de 5 % sur présentation du flyer.
+
+On a donc choisi de mettre en avant le Roadster avec une accroche simple : « Le futur prend son envol ».
+
+Au verso, on retrouve les principaux atouts du véhicule ainsi que l'offre promotionnelle, qui reste bien visible.
+
+On a également conservé les mêmes couleurs sur l'ensemble de nos supports : le noir, le blanc et le rouge, pour garder une identité visuelle cohérente.</div>
+</div>
+<div class="zs" id="w5" data-id="s5" style="background:#171A20">
+<div class="zscene"><section id="s5" class="sl"><img class="iut card" src="../assets/logos/logo-iut.png" alt="IUT"><h2><span>Le dépliant en six volets</span></h2><a class="vol" href="../docs/Depliant-Canva-Romane.pdf" target="_blank"><img src="../assets/captures/volet-1.jpg" alt="Volet 1"><img src="../assets/captures/volet-2.jpg" alt="Volet 2"><img src="../assets/captures/volet-3.jpg" alt="Volet 3"><img src="../assets/captures/volet-4.jpg" alt="Volet 4"><img src="../assets/captures/volet-5.jpg" alt="Volet 5"><img src="../assets/captures/volet-6.jpg" alt="Volet 6"></a><div class="cred "><img class="cv" src="../assets/logos/canva.svg" alt="Canva"><span><b>Romane Da Silva</b><span class="d">Réalisation sur Canva</span></span></div><div class="num">5 / 16</div></section></div>
+<div class="notes" data-orateur="Romane" data-duree="0:45">Pour compléter le flyer, j'ai également réalisé un dépliant, toujours sur Canva.
+
+L'idée était cette fois de proposer un support un peu plus complet, qui pourrait être utilisé lors de réunions d'information.
+
+J'ai donc organisé les informations sur six volets, avec une présentation de Tesla, son histoire, ses engagements, ses différents produits et les informations de contact.
+
+On retrouve la même identité visuelle que sur le flyer, pour que les deux supports restent cohérents.
+
+La capture que vous voyez ici montre directement le travail réalisé sur Canva. Et vous pouvez retrouver le dépliant complet grâce au bouton.</div>
+</div>
+<div class="zs" id="w6" data-id="s6" style="background:#F2EFE9">
+<div class="zscene"><section id="s6" class="sl"><img class="iut" src="../assets/logos/logo-iut.png" alt="IUT"><h2>Le Prezi, un parcours animé</h2><a class="main" href="https://prezi.com/page/5GZY1od2yEvByMUQmS3LyH/tesla-roadster" target="_blank"><img src="../assets/prezi-net-s00.png" alt="Vue d'ensemble du Prezi"></a><div class="pile"><a href="../docs/Prezi-Tesla-Roadster.pdf" target="_blank"><img src="../assets/prezi-net-s02.png" alt="Diapositive du Prezi"></a><a href="../docs/Prezi-Tesla-Roadster.pdf" target="_blank"><img src="../assets/prezi-net-s03.png" alt="Diapositive du Prezi"></a><a href="../docs/Prezi-Tesla-Roadster.pdf" target="_blank"><img src="../assets/prezi-net-s05.png" alt="Diapositive du Prezi"></a></div><div class="hand">du début à la réservation</div><div class="mots"><img class="lp" src="../assets/logos/prezi.svg" alt="Prezi"><div><b>10 diapositives</b><span class="d">Parcours de l'introduction à la réservation</span></div><div><b>Sofian Chtioui</b><span class="d">Réalisation sur Prezi</span></div></div><div class="num">6 / 16</div></section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:40">On passe maintenant à la présentation Prezi, réalisée par Sofian.
+
+L'intérêt de Prezi, c'est de pouvoir présenter les informations sous forme de parcours animé, plutôt que d'enchaîner simplement des diapositives classiques.
+
+Ici, on commence par une vue d'ensemble du Roadster, puis on avance progressivement à travers les différentes parties de la présentation, jusqu'à la réservation.
+
+On retrouve notamment des informations sur le véhicule, une démonstration et les trois versions proposées.
+
+La présentation est disponible en ligne, et vous pouvez également consulter le document qui regroupe les captures de notre travail.</div>
+</div>
+<div class="zs" id="w7" data-id="s7" style="background:#171A20">
+<div class="zscene"><section id="s7" class="sl"><img class="iut card" src="../assets/logos/logo-iut.png" alt="IUT"><h2><span>Le site vitrine, trois pages</span></h2><div class="stage"><a class="sh co" href="../docs/Site-vitrine-Tesla.pdf" target="_blank"><img src="../assets/captures/site-contact.png" alt="Contact"><span class="glass">Contact</span></a><a class="sh ix" href="https://sosocht.github.io/tesla-roadster/" target="_blank"><img src="../assets/captures/site-index.png" alt="Accueil"><span class="glass">Accueil</span></a><a class="sh ro" href="../docs/Site-vitrine-Tesla.pdf" target="_blank"><img src="../assets/captures/site-roadster.png" alt="Fiche produit"><span class="glass">Fiche produit</span></a></div><div class="num">7 / 16</div></section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:50">Pour terminer cette première mission, nous avons aussi créé un site vitrine.
+
+Il se compose de trois pages : une page d'accueil, une fiche produit et une page de contact.
+
+Nous avons choisi de le développer en HTML avec l'aide de Claude, tout en conservant la même identité visuelle que sur les autres supports.
+
+Le site est accessible en ligne grâce au premier bouton. Le deuxième permet de consulter le document remis avec les différentes captures.
+
+Sur la fiche produit, nous avons affiché un prix de 200 000 dollars, qui correspond à une estimation évoquée dans la presse. Nous avons bien précisé que Tesla n'avait pas communiqué de tarif officiel.
+
+C'est d'ailleurs cette même hypothèse de prix que nous avons reprise dans notre fichier Excel.</div>
+</div>
+<div class="zs" id="w8" data-id="s8" style="background:#000">
+<div class="zscene"><section id="s8" class="sl"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">Mission 2 : la base des concurrents</h2><a class="cap " href="../docs/BD-Entreprises-Analyses.xlsx" target="_blank" rel="noopener" style="left:44px;top:150px;width:960px;border-radius:20px"><img src="../assets/preuves/xl-general.png" alt=""></a><div class="br b1" style="top:247.5px;height:21.6px;border-color:#E31937"></div><div class="lb l1" style="top:237.5px;height:41.6px;color:#E31937"><b>Référence</b><span>notre Roadster</span></div><div class="br b2" style="top:273.1px;height:200.8px;border-color:#fff"></div><div class="lb l2" style="top:271.1px;height:204.8px;color:#fff"><b>Directs</b><span>électriques</span></div><div class="br b3" style="top:477.9px;height:149.6px;border-color:#8d9096"></div><div class="lb l3" style="top:475.9px;height:153.6px;color:#c9cbcf"><b>Indirects</b><span>thermiques et hybrides</span></div>
+<div class="num">8 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:50">On passe maintenant à la deuxième mission, avec notre base de données Excel.
+
+L'objectif était de recenser les concurrents directs et indirects de Tesla sur le marché du Roadster.
+
+Nous avons donc commencé par prendre le Roadster comme référence, puis nous avons identifié quatorze concurrents : huit directs, principalement des voitures électriques, et six indirects, avec des modèles thermiques ou hybrides.
+
+Pour chaque véhicule, nous avons regroupé plusieurs informations : l'entreprise, ses coordonnées, son chiffre d'affaires, le prix du véhicule et ses performances.
+
+Nous avons aussi ajouté les sources pour pouvoir retrouver l'origine des informations.
+
+Petite précision : certaines données sont des estimations. Elles sont signalées par des cases grisées et la mention « environ ». C'est notamment le cas du prix du Roadster, puisque Tesla n'a pas annoncé de prix officiel.
+
+Le classeur complet est accessible ici, avec ses cinq feuilles.</div>
+</div>
+<div class="zs" id="w9" data-id="s9" style="background:#171A20">
+<div class="zscene"><section id="s9" class="sl photo"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t"><span>Les fonctions Excel au travail</span></h2><ul class="gl"><li>NBVAL</li><li>NB.SI</li><li>NB</li><li>MOYENNE</li><li>MIN</li><li>MAX</li><li>MEDIANE</li><li>MOYENNE.SI</li><li>SIERREUR</li></ul><a class="cap " href="../docs/BD-Entreprises-Analyses.xlsx" target="_blank" rel="noopener" style=""><img src="../assets/preuves/xl-fonction.png" alt=""><div class="hd9"><span style="left:6.5px">Indicateur</span><span style="right:269px">Valeur</span><span style="left:685.5px">Fonction utilisée</span></div><div class="bx9"></div></a>
+<div class="num">9 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:45">Une fois la base de données créée, nous avons utilisé plusieurs fonctions Excel pour exploiter les informations.
+
+Par exemple, NBVAL nous permet de compter les concurrents, tandis que NB.SI permet de distinguer les concurrents directs des indirects.
+
+Nous avons aussi utilisé MOYENNE, MIN, MAX et MEDIANE pour analyser les prix.
+
+Et pour aller un peu plus loin, nous avons intégré RECHERCHEV, INDEX et EQUIV afin de retrouver automatiquement les informations d'une entreprise sélectionnée dans une liste.
+
+Grâce à ces calculs, nous obtenons notamment un prix moyen d'environ 1,4 million d'euros.
+
+En reprenant notre hypothèse de prix de 177 000 euros pour le Roadster, on constate que seuls deux concurrents sont moins chers et que quatre sont plus rapides en vitesse maximale.
+
+Toutes ces formules sont visibles directement dans le classeur.</div>
+</div>
+<div class="zs" id="w10" data-id="s10" style="background:#171A20">
+<div class="zscene"><section id="s10" class="sl dC"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">L'automatisation : prix, marge, trois ans</h2><div class="row"><div class="f"><div class="fn">442,5 M€</div><div class="fl">chiffre d'affaires HT sur trois ans, pour 3 000 véhicules</div></div><div class="f"><div class="fn">452 véhicules</div><div class="fl">seuil de rentabilité, avec 20 M€ de frais fixes</div></div><div class="f"><div class="fn">30 %</div><div class="fl">taux de marge, pour un coût de revient de 70 % du prix HT</div></div></div><a class="img cap" href="../docs/BD-Entreprises-Analyses.xlsx" target="_blank" rel="noopener" style=""><img src="../assets/preuves/xl-auto.png" alt="Feuille Automatisation du classeur Excel, seuil de rentabilite encadre"></a>
+<div class="num">10 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:45">La deuxième partie de notre travail sur Excel concerne l'automatisation.
+
+Le principe est assez simple : on modifie les hypothèses dans les cellules jaunes, et les autres résultats se mettent à jour automatiquement.
+
+Nous avons notamment renseigné un prix de vente de 177 000 euros TTC, une TVA de 20 % et un coût de revient correspondant à 70 % du prix hors taxes.
+
+Cela nous donne une marge unitaire de 30 %.
+
+Nous avons ensuite simulé trois volumes de vente : 500 véhicules la première année, 1 000 la deuxième et 1 500 la troisième.
+
+Avec ces hypothèses, le chiffre d'affaires cumulé atteint 442,5 millions d'euros sur trois ans.
+
+Nous avons également calculé un seuil de rentabilité de 452 véhicules, en prenant 20 millions d'euros de frais fixes.
+
+Attention, tous ces résultats reposent sur nos propres hypothèses. Il ne s'agit pas de chiffres communiqués par Tesla.</div>
+</div>
+<div class="zs" id="w11" data-id="s11" style="background:#171A20">
+<div class="zscene"><section id="s11" class="sl dC"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">Mission 2 : le dossier d'information</h2><a class="img cap" href="../docs/dossier-information.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/carte-heuristique.png" alt="Carte heuristique du dossier : le numérique en entreprise"></a><ol class="ol"><li><i>01</i>Antivirus</li><li><i>02</i>Commutateur</li><li><i>03</i>Big Data</li><li><i>04</i>Data Mining</li><li><i>05</i>IA générative</li><li><i>06</i>SSII</li><li><i>07</i>Dessin vectoriel</li><li><i>08</i>Carte heuristique</li></ol>
+<div class="num">11 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Yoan" data-duree="0:45">Toujours dans cette deuxième mission, nous avons réalisé un dossier d'information destiné à des salariés qui ne sont pas forcément à l'aise avec l'informatique.
+
+L'objectif était de leur expliquer huit notions liées au numérique, avec des mots simples et des exemples concrets.
+
+On retrouve notamment l'antivirus, le commutateur, le Big Data, le Data Mining, l'intelligence artificielle générative, les SSII, le dessin vectoriel et les cartes heuristiques.
+
+Pour chaque notion, nous avons présenté sa définition, son rôle, son utilité en entreprise et un exemple.
+
+Par exemple, nous expliquons la différence entre un commutateur, qui permet de relier des appareils au sein d'un même réseau local, et un routeur, qui permet notamment de relier ce réseau à Internet.
+
+Nous avons aussi réalisé une carte heuristique pour faire le lien entre toutes ces notions.
+
+Le dossier complet est disponible depuis le bouton.</div>
+</div>
+<div class="zs" id="w12" data-id="s12" style="background:#171A20">
+<div class="zscene"><section id="s12" class="sl dC"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">Un PGI pour Tesla France ?</h2><div class="col"><div class="f"><div class="fn">PGI</div><div class="fl">ou ERP en anglais</div></div><div class="f"><div class="fn">1</div><div class="fl">base de données unique</div></div><div class="f"><div class="fn">1<sup style="font-size:.55em;vertical-align:.5em">er</sup> sept. 2026</div><div class="fl">facture électronique</div></div></div><a class="img cap" href="../docs/dossier-pgi.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/pgi-figure1.png" alt="Figure 1 du dossier : des outils séparés ou un PGI"></a><div class="pgs"><a class="pg" href="../docs/dossier-pgi.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/pgi-01.png" alt=""></a><a class="pg" href="../docs/dossier-pgi.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/pgi-04.png" alt=""></a><a class="pg" href="../docs/dossier-pgi.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/pgi-08.png" alt=""></a><a class="pg" href="../docs/dossier-pgi.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/pgi-09.png" alt=""></a><a class="pg" href="../docs/dossier-pgi.pdf" target="_blank" rel="noopener" style=""><img src="../assets/captures/pgi-10.png" alt=""></a></div>
+<div class="num">12 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Romane" data-duree="0:55">On arrive maintenant à la troisième et dernière mission : est-ce que Tesla France aurait intérêt à mettre en place un PGI ?
+
+Un PGI, aussi appelé ERP, est un logiciel qui permet de regrouper plusieurs fonctions de l'entreprise dans un même système, avec une base de données commune.
+
+Pour bien comprendre son intérêt, on a comparé deux situations.
+
+À gauche, on retrouve une organisation où chaque service utilise ses propres outils. Les informations passent alors par des fichiers, des mails ou des saisies répétées. Cela peut entraîner des erreurs et des pertes de temps.
+
+À droite, avec un PGI, les différents services, comme les ventes, la comptabilité, les achats ou encore les livraisons, travaillent à partir des mêmes informations.
+
+C'est ce qu'on appelle l'interopérabilité.
+
+Et cette question devient d'autant plus importante avec l'arrivée de la facturation électronique, qui concerne également les grandes entreprises comme Tesla France.</div>
+</div>
+<div class="zs" id="w13" data-id="s13" style="background:#F2EFE9">
+<div class="zscene"><section id="s13" class="sl dD"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">Le coût sur cinq ans</h2><div class="hl"><b>250</b> utilisateurs, <b>44,90 €</b> par utilisateur et par mois pour Odoo, <b>182 €</b> pour Dynamics 365</div><div class="vl"></div><div class="c co"><div class="nm">Odoo</div><div class="g">883 632 €</div><div class="sh">0,05 % du CA 2024</div><div style="width:24.67%"><div class="bar"><i style="width:76.220%;background:#171A20"></i><i style="width:15.244%;background:#5C5E62"></i><i style="width:3.049%;background:#a9abaf"></i><i style="width:5.488%;background:#E31937"></i></div></div><div class="ln"><span><u style="background:#171A20"></u>Licences</span><span>673 500 €</span></div><div class="ln"><span><u style="background:#5C5E62"></u>Mise en place</span><span>134 700 €</span></div><div class="ln"><span><u style="background:#a9abaf"></u>Formation</span><span>26 940 €</span></div><div class="ln"><span><u style="background:#E31937"></u>Aléas</span><span>48 492 €</span></div></div><div class="c cd"><div class="nm">Dynamics 365</div><div class="g">3 581 760 €</div><div class="sh">0,20 % du CA 2024</div><div class="bar"><i style="width:76.220%;background:#171A20"></i><i style="width:15.244%;background:#5C5E62"></i><i style="width:3.049%;background:#a9abaf"></i><i style="width:5.488%;background:#E31937"></i></div><div class="ln"><span><u style="background:#171A20"></u>Licences</span><span>2 730 000 €</span></div><div class="ln"><span><u style="background:#5C5E62"></u>Mise en place</span><span>546 000 €</span></div><div class="ln"><span><u style="background:#a9abaf"></u>Formation</span><span>109 200 €</span></div><div class="ln"><span><u style="background:#E31937"></u>Aléas</span><span>196 560 €</span></div></div><div class="who"><div class="av"><img src="../assets/equipe/yoan.jpg" alt="Yoan"></div><div><b>Yoan Bailleul</b><span>présente le chiffrage</span></div></div><div class="note">environ quatre fois plus cher</div>
+<div class="num">13 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Yoan" data-duree="0:50">Pour savoir quelle solution serait la plus adaptée, nous avons comparé deux PGI : Microsoft Dynamics 365 et Odoo.
+
+Nous avons retenu ces deux solutions parce que leurs tarifs sont accessibles publiquement.
+
+Pour notre simulation, nous sommes partis sur 250 utilisateurs, soit environ un tiers des salariés.
+
+Nous avons également intégré plusieurs coûts supplémentaires : la mise en place, la formation et une provision pour les imprévus.
+
+Sur cinq ans, notre estimation arrive à environ 884 000 euros pour Odoo, contre 3,6 millions d'euros pour Dynamics 365.
+
+L'écart s'explique principalement par le prix des licences, qui est nettement plus élevé chez Microsoft.
+
+Pour remettre ces montants en perspective, nous les avons comparés au chiffre d'affaires de Tesla France, estimé à environ 1,79 milliard d'euros en 2024.</div>
+</div>
+<div class="zs" id="w14" data-id="s14" style="background:#171A20">
+<div class="zscene"><section id="s14" class="sl dC"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">ROI et recommandation</h2><div class="roi"><span class="cap">ROI, première année</span><span class="o">315 %</span><span class="d">-46 %</span><span class="nm" style="left:0">Odoo</span><span class="nm" style="right:0;color:#E31937">Dynamics 365</span></div><div class="pay"><span class="cap">Payback, en mois</span><div class="ln o"></div><div class="ln d"></div><span class="vl" style="left:165px;top:38px">3 mois</span><span class="vl" style="right:0;top:72px;text-align:right;display:none"></span><span class="vl" style="right:0;top:40px;text-align:right">22 mois</span><div class="mt" style="left:0.0px"></div><div class="ml" style="left:0.0px">0</div><div class="mt" style="left:149.0px"></div><div class="ml" style="left:149.0px">3</div><div class="mt" style="left:298.0px"></div><div class="ml" style="left:298.0px">6</div><div class="mt" style="left:447.0px"></div><div class="ml" style="left:447.0px">9</div><div class="mt" style="left:596.0px"></div><div class="ml" style="left:596.0px">12</div><div class="mt" style="left:745.0px"></div><div class="ml" style="left:745.0px">15</div><div class="mt" style="left:894.0px"></div><div class="ml" style="left:894.0px">18</div><div class="mt" style="left:1043.0px"></div><div class="ml" style="left:1043.0px">21</div><div class="mt" style="left:1192.0px"></div><div class="ml" style="left:1192.0px">24</div></div><div class="inv"><span class="cap">Investissement</span><div class="b o">210 132 €</div><div class="b d">851 760 €</div></div><a class="reco2" href="../docs/dossier-pgi.pdf#page=10" target="_blank" rel="noopener" style="left:44px;top:632px"><div class="reco" style="position:static">Recommandation : Odoo</div></a>
+<div class="num">14 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Romane" data-duree="0:55">Mais le prix ne suffit pas à lui seul pour choisir une solution. Nous avons donc également étudié leur rentabilité.
+
+Pour cela, nous avons utilisé deux indicateurs vus en cours : le ROI et le payback.
+
+Le ROI permet de mesurer le gain obtenu par rapport à l'investissement, tandis que le payback correspond au temps nécessaire pour récupérer cet investissement.
+
+Pour faire notre calcul, nous avons posé une hypothèse : chaque utilisateur gagnerait deux heures de travail par semaine grâce au PGI.
+
+Avec Odoo, l'investissement est d'environ 210 000 euros. Selon notre simulation, il serait récupéré en trois mois, avec un ROI de 315 %.
+
+Pour Dynamics 365, le ROI de la première année est négatif, à moins 46 %, et le délai de récupération atteint environ 22 mois.
+
+Au vu de ces résultats, nous recommandons donc Odoo.
+
+Nous gardons tout de même Dynamics 365 comme solution alternative. Et avant de prendre une décision définitive, nous proposons de tester Odoo pendant un mois dans un magasin.
+
+Il faut toutefois garder en tête que notre calcul dépend beaucoup du temps gagné par les salariés. C'est un point qu'il faudrait vérifier concrètement après la mise en place.</div>
+</div>
+<div class="zs" id="w15" data-id="s15" style="background:#fff">
+<div class="zscene"><section id="s15" class="sl dB"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li" style="background:none;padding:0"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="t">Construire ou acheter son PGI</h2><div class="vs"><div class="voie"><div class="vt">Le groupe Tesla a construit le sien</div><div class="vf"><div><div class="vn">4 mois</div><div class="fl">de développement</div></div><div><div class="vn">250+</div><div class="fl">personnes mobilisées</div></div></div></div><div class="voie"><div class="vt">Tesla France, un progiciel du marché</div><div class="vf"><div><div class="vn">500 à 999</div><div class="fl">salariés, trop peu pour un PGI sur mesure</div></div></div></div></div><div class="img card"><img src="../img/desert.jpg" alt="Le Tesla Roadster dans le désert"><span class="glass">Tesla</span></div>
+<div class="num">15 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Yoan" data-duree="0:45">Avant de terminer, il y a un dernier élément intéressant à prendre en compte.
+
+Contrairement à beaucoup d'entreprises, Tesla a fait le choix de développer son propre système de gestion plutôt que d'acheter un PGI déjà existant.
+
+D'après le témoignage de son ancien directeur informatique, les solutions disponibles sur le marché ne répondaient pas suffisamment à leurs besoins en matière de rapidité et de flexibilité.
+
+Tesla a donc développé son propre outil en quatre mois, avec une équipe de plus de 250 personnes.
+
+Ce choix lui permet d'avoir un système entièrement adapté à son fonctionnement et de ne pas dépendre d'un éditeur externe.
+
+Mais évidemment, une filiale de 500 à 999 salariés n'a pas forcément les mêmes moyens.
+
+C'est pour cette raison que nous privilégions une solution existante, comme Odoo, qui pourrait ensuite être adaptée aux besoins de Tesla France.
+
+Et finalement, on retrouve bien le lien entre nos trois missions : les informations collectées et analysées dans la deuxième mission peuvent être centralisées et exploitées grâce au système étudié dans la troisième.
+
+Je laisse maintenant Sofian conclure.</div>
+</div>
+<div class="zs" id="w16" data-id="s16" style="background:#000">
+<div class="zscene"><section id="s16" class="sl dA"><img class="lt" src="../assets/logos/tesla-logo.png" alt="Tesla"><div class="li"><img src="../assets/logos/logo-iut.png" alt="IUT de Lille, Roubaix"></div><h2 class="tx">Merci de votre attention</h2><div class="rd"></div><div class="iris"></div>
+<div class="num">16 / 16</div>
+</section></div>
+<div class="notes" data-orateur="Sofian" data-duree="0:10">Voilà, nous arrivons à la fin de notre présentation.
+
+Merci pour votre attention. Nous sommes maintenant disponibles pour répondre à vos questions.
+
+Et bien sûr, vous pouvez retrouver l'ensemble de nos réalisations et de nos documents sources directement depuis les slides.</div>
+</div>
+
+<div class="toast"></div>
+<script>
+
+const secs=[...document.querySelectorAll('.zs')];
+let i=0;
+/* ---------- echelle de la scene ---------- */
+function echelle(){document.documentElement.style.setProperty('--k',Math.min(innerWidth/1280,innerHeight/720));}
+echelle(); addEventListener('resize',echelle);
+/* ---------- notes orateur modifiables (touche N) : clic pour ecrire, Echap pour sortir, C pour copier ---------- */
+const CLE_N='tesla-final-v2';
+let notesPerso={}; try{notesPerso=JSON.parse(localStorage.getItem(CLE_N)||'{}')}catch(e){notesPerso={}}
+const sauverNotes=()=>{try{localStorage.setItem(CLE_N,JSON.stringify(notesPerso))}catch(e){}};
+const notesEls=[...document.querySelectorAll('.zs .notes')];
+notesEls.forEach(n=>{const id=n.closest('.zs').dataset.id; n._orig=n.innerText.trim(); n.contentEditable='true'; n.spellcheck=true;
+  n.dataset.aide='Orateur : '+n.dataset.orateur+' · '+n.dataset.duree+' · Clic pour modifier · Échap pour sortir · C pour copier';
+  if(notesPerso[id]!=null){ if(notesPerso[id]===n._orig) delete notesPerso[id]; else n.innerText=notesPerso[id]; }
+  n.addEventListener('input',()=>{const t=n.innerText.trim(); if(t===n._orig) delete notesPerso[id]; else notesPerso[id]=t; sauverNotes();});
+});
+const toast=document.querySelector('.toast');
+function prevenir(t){toast.textContent=t; toast.classList.add('on'); clearTimeout(prevenir._t); prevenir._t=setTimeout(()=>toast.classList.remove('on'),2200);}
+function copier(txt){ if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).catch(()=>{});
+  const a=document.createElement('textarea'); a.value=txt; document.body.appendChild(a); a.select(); try{document.execCommand('copy')}catch(e){} a.remove(); }
+function toutCopier(){
+  const tout={}; notesEls.forEach(n=>{const sec=n.closest('.zs'), id=sec.dataset.id; if(notesPerso[id]!=null) tout['notes|'+id+' (slide '+(secs.indexOf(sec)+1)+')']=notesPerso[id];});
+  copier(JSON.stringify(tout,null,1));
+  const nb=Object.keys(notesPerso).length; prevenir('Copié : '+(nb?nb+' note(s) modifiée(s)':'aucune note modifiée'));
+}
+/* ---------- navigation ---------- */
+const liens=[...document.querySelectorAll('.rail .liens a')];
+const barre=document.querySelector('.rail .bar i');
+function maj(){ secs.forEach((s,k)=>s.classList.toggle('ici',k===i)); liens.forEach((a,k)=>a.classList.toggle('on',k===i)); if(barre) barre.style.height=((i+1)/secs.length*100)+'%'; centrerRail(); fonduRail(); }
+function centrerRail(){const L=document.querySelector('.rail .liens'),a=liens[i]; if(!L||!a||L.scrollHeight<=L.clientHeight+1) return; L.scrollTo({top:L.scrollTop+a.getBoundingClientRect().top-L.getBoundingClientRect().top-L.clientHeight/2+a.offsetHeight/2,behavior:'smooth'});}
+function fonduRail(){const L=document.querySelector('.rail .liens'); if(!L) return; const R=L.getBoundingClientRect(), zone=Math.max(60,R.height*.2), haut=L.scrollTop>2, bas=L.scrollTop+L.clientHeight<L.scrollHeight-2; liens.forEach(a=>{const r=a.getBoundingClientRect(); let t=1; if(haut) t=Math.min(t,(r.top+r.height/2-R.top)/zone); if(bas) t=Math.min(t,(R.bottom-(r.top+r.height/2))/zone); t=Math.max(0,Math.min(1,t)); a.style.transform='scale('+(.45+.55*t).toFixed(3)+')'; a.style.opacity=(.3+.7*t).toFixed(3);});}
+(function(){const L=document.querySelector('.rail .liens'); if(L){L.addEventListener('scroll',fonduRail,{passive:true});} addEventListener('resize',fonduRail); fonduRail();})();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){i=secs.indexOf(e.target);maj();}})},{threshold:.6});
+secs.forEach(s=>io.observe(s)); maj();
+function aller(n,vite){i=Math.max(0,Math.min(secs.length-1,n)); if(vite) scrollTo({top:secs[i].offsetTop,behavior:'instant'}); else secs[i].scrollIntoView({behavior:'smooth'});}
+liens.concat([document.querySelector('.rail .logo')]).forEach((a,k)=>a.addEventListener('click',e=>{e.preventDefault(); aller(a.classList.contains('logo')?0:k);}));
+function depuisHash(){const h=location.hash.match(/^#s(\d+)$/); if(h){const n=+h[1]-1; if(n>=0&&n<secs.length&&Math.abs(secs[n].getBoundingClientRect().top)>0.5||scrollY!==secs[n].offsetTop){aller(n,true);}}}
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+depuisHash(); addEventListener('load',()=>{depuisHash(); setTimeout(depuisHash,120);}); addEventListener('hashchange',depuisHash);
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('notes')){ if(k==='Escape'){e.preventDefault();document.activeElement.blur();} return; }
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(k==='c'||k==='C'){toutCopier();return;}
+  if(k==='n'||k==='N'){document.body.classList.toggle('notesvues');return;}
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(k)){e.preventDefault();aller(i+1);}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();aller(i-1);}
+  else if(k==='Home'){e.preventDefault();aller(0);}
+  else if(k==='End'){e.preventDefault();aller(secs.length-1);}
+});
+
+</script>
+</body>
+</html>
