@@ -335,3 +335,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 .passe .refs .ref b{font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
 .passe .refs .ref:only-child{gap:14px}
 .puces{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+
+/* v17 : frise des jours */
+.frise{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.frise span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:6px 0;border-radius:14px;line-height:1.15}
+.frise small{font-size:11px;font-weight:650;text-transform:uppercase;opacity:.75}
+.frise b{font-size:19px;font-variant-numeric:tabular-nums}
+.frise em{font-style:normal;font-size:10px;font-weight:700}
+.frise .oui{background:var(--bleu);color:#fff}
+.frise .retrait{background:var(--gris);color:var(--encre)}
+/* v18 : boutons et références sur toute la largeur dans Infos */
+.groupe .actions.duo{display:grid;grid-template-columns:1fr 1fr}
+.groupe .recus{display:grid;grid-template-columns:1fr 1fr}
+.groupe .ref{align-self:stretch;width:auto;flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 14px}
+.groupe .ref span{font-size:14px}

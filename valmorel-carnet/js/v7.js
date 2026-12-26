@@ -340,6 +340,13 @@ function bloc(t, enfants, i) {
 function ref(l, v) { return el('div', { class: 'ref' }, [el('span', { text: l }), el('b', { text: v })]); }
 function tel(n) { var a = el('a', { class: 'act gris', href: 'tel:' + n.replace(/\s/g, '') }, [ico('tel'), 'Appeler']); return a; }
 function pdfVue(k, t, texte) { return el('button', { type: 'button', class: 'act bleu', onclick: function () { feuille(t, [image(k + '.vue', 'page', t), boutonPdf(k)]); } }, [ico('doc'), texte]); }
+var JOURS = [['Lun', '28'], ['Mar', '29'], ['Mer', '30'], ['Jeu', '31'], ['Ven', '1'], ['Sam', '2']];
+function frise(retrait) {
+  return el('div', { class: 'frise' }, JOURS.map(function (d, i) {
+    var r = retrait && !i;
+    return el('span', { class: r ? 'retrait' : 'oui' }, [el('small', { text: d[0] }), el('b', { text: d[1] }), r ? el('em', { text: '16h' }) : null]);
+  }));
+}
 function duo(a, b) { return el('div', { class: 'actions duo' }, [a, b]); }
 function vueInfos(v) {
   var I = D.infos, a = D.assurance, S = I.ski;
@@ -349,9 +356,9 @@ function vueInfos(v) {
   var ou = lien('', carte(S.carte), 'b-i'); ou.setAttribute('aria-label', 'Aller au magasin'); ou.appendChild(ico('pin'));
   v.appendChild(bloc(S.titre, [
     el('div', { class: 'g-tete' }, [el('p', {}, [el('b', { text: S.magasin }), el('br'), el('span', { class: 'doux', text: S.adresse })]), ou]),
-    el('ul', { class: 'puces' }, S.points.concat(S.perso[moi]).map(function (x) { return el('li', { text: x }); })),
+    frise(true), el('p', { class: 'doux', text: 'Retrait le 28 dès 16h, skis du 29 au 2.' }), el('p', { text: S.perso[moi] }),
     ref('Réservation', S.ref), duo(pdfVue('ski', S.titre, 'Bon'), tel(S.tel))]));
-  v.appendChild(bloc(I.forfait.titre, [el('p', { text: I.forfait.texte }), ref('Commande', I.forfait.ref),
+  v.appendChild(bloc(I.forfait.titre, [frise(false), ref('Commande', I.forfait.ref),
     duo(pdfVue('forfait', I.forfait.titre, 'Facture'), tel(I.forfait.tel))]));
   if (moi === 'sofian') {
     var rec = el('div', { class: 'recus' });
