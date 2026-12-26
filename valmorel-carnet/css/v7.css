@@ -279,3 +279,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 .recus{display:flex;flex-wrap:wrap;gap:8px}
 .recus .act{padding:0 14px}
 .l-chemin .prix{font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--gris);white-space:nowrap}
+
+/* v11 */
+#qui{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px}
+#qui h1{width:100%;text-align:center}
+.profil{width:auto;min-width:132px;flex-direction:column;gap:10px;padding:18px 20px 14px;border-radius:30px;font-size:18px}
+.profil .av{width:84px;height:84px}
+.sens{position:relative}
+.sens i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:10px;background:var(--carte);box-shadow:0 2px 8px rgba(0,0,0,.14);transition:transform .34s cubic-bezier(.22,.9,.24,1)}
+.sens[data-s="retour"] i{transform:translateX(100%)}
+.sens button{position:relative}
+.sens button[aria-pressed="true"]{background:none;box-shadow:none}
+.trajets{display:flex;flex-direction:column;gap:14px}

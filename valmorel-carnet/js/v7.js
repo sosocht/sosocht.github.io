@@ -147,6 +147,8 @@ $('#appli').addEventListener('touchmove', function (e) {
   if (!geste.sens) { if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return; geste.sens = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v'; }
   if (geste.sens !== 'h') return;
   e.preventDefault();
+  if (!geste.mode) geste.mode = onglet === 'billets' && (sens === 'aller' ? dx < 0 : dx > 0) ? 'sens' : 'page';
+  if (geste.mode === 'sens') { tirerSens(dx); return; }
   var cote = dx < 0 ? 1 : -1, cible = ONGLETS[rang(onglet) + cote];
   if (fantome && (!cible || fantome.dataset.o !== cible[0])) { fantome.remove(); fantome = null; }
   if (cible && !fantome) preparer(cible[0], cote);
@@ -154,10 +156,26 @@ $('#appli').addEventListener('touchmove', function (e) {
   placer(geste.dx, false);
   barre(rang(onglet) - (cible ? dx / window.innerWidth : 0), false);
 }, { passive: false });
+function tirerSens(dx) {
+  var z = $('#vue .trajets'), p = $('#vue .sens i'), w = window.innerWidth, aller_ = sens === 'aller';
+  var d = aller_ ? Math.min(0, dx) : Math.max(0, dx);
+  geste.dx = d;
+  z.style.animation = 'none'; z.style.transition = p.style.transition = 'none';
+  z.style.transform = 'translateX(' + d * .7 + 'px)';
+  z.style.opacity = String(1 - Math.min(.8, Math.abs(d) / w));
+  p.style.transform = 'translateX(' + Math.max(0, Math.min(100, (aller_ ? 0 : 100) - d / w * 130)) + '%)';
+}
 function fin() {
   if (!geste || geste.sens !== 'h') { geste = null; return; }
-  var d = geste.dx, vite = Math.abs(d) / Math.max(1, Date.now() - geste.t) > .4 && Math.abs(d) > 30;
+  var d = geste.dx, vite = Math.abs(d) / Math.max(1, Date.now() - geste.t) > .4 && Math.abs(d) > 30, mode = geste.mode;
   geste = null;
+  if (mode === 'sens') {
+    if (vite || Math.abs(d) > window.innerWidth * .22) { changerSens(sens === 'aller' ? 'retour' : 'aller'); return; }
+    var z = $('#vue .trajets'), p = $('#vue .sens i');
+    z.style.transition = DUREE + ',opacity .3s'; z.style.transform = 'translateX(0)'; z.style.opacity = '1';
+    p.style.transition = p.style.transform = '';
+    return;
+  }
   if (fantome) conclure(vite || Math.abs(d) > window.innerWidth * .3); else placer(0, true);
 }
 $('#appli').addEventListener('touchend', fin);
@@ -224,12 +242,31 @@ function vueBillets(v) {
       el('strong', { text: suivant.de.lieu + ' → ' + suivant.a.lieu }),
       el('div', { class: 'h-bas' }, [cpt, el('span', { class: 'voir' }, [ico('billet'), 'Billet'])])]));
   }
-  var seg = el('div', { class: 'seg' });
+  var seg = el('div', { class: 'seg sens', 'data-s': sens }, el('i'));
   [['aller', 'Aller'], ['retour', 'Retour']].forEach(function (s) {
-    seg.appendChild(el('button', { type: 'button', text: s[1], 'aria-pressed': String(sens === s[0]), onclick: function () { sens = s[0]; var y = window.scrollY; clearInterval(tic); dessiner(); window.scrollTo(0, y); } }));
+    seg.appendChild(el('button', { type: 'button', text: s[1], 'aria-pressed': String(sens === s[0]), onclick: function () { if (sens !== s[0]) changerSens(s[0]); } }));
   });
   v.appendChild(seg);
-  it.etapes.filter(function (e) { return e.onglet === sens; }).forEach(function (e) { v.appendChild(e.type === 'trajet' ? passe(e) : pause(e)); });
+  var liste = el('div', { class: 'trajets' });
+  remplirSens(liste);
+  v.appendChild(liste);
+}
+function remplirSens(z) {
+  z.textContent = '';
+  D.itineraire.etapes.filter(function (e) { return e.onglet === sens; }).forEach(function (e) { z.appendChild(e.type === 'trajet' ? passe(e) : pause(e)); });
+}
+function changerSens(s) {
+  var v = $('#vue'), seg = v.querySelector('.sens'), z = v.querySelector('.trajets'), cote = s === 'retour' ? 1 : -1;
+  sens = s;
+  seg.setAttribute('data-s', s);
+  seg.firstChild.style.transform = seg.firstChild.style.transition = '';
+  [].forEach.call(seg.querySelectorAll('button'), function (b, i) { b.setAttribute('aria-pressed', String((i === 1) === (s === 'retour'))); });
+  remplirSens(z);
+  z.style.animation = 'none'; z.style.transition = 'none';
+  z.style.transform = 'translateX(' + cote * 45 + '%)'; z.style.opacity = '0';
+  void z.offsetWidth;
+  z.style.transition = DUREE + ',opacity .3s';
+  z.style.transform = 'translateX(0)'; z.style.opacity = '1';
 }
 function passe(e) {
   var siege = e.sieges && e.sieges[moi];
