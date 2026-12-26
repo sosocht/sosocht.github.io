@@ -354,3 +354,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 html.auto .ecran{display:none!important}
 html.auto .porte::after{content:"";width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:tourne .8s linear infinite}
 @keyframes tourne{to{transform:rotate(1turn)}}
+
+/* v20 : barre du bas au même niveau avec ou sans la barre du navigateur */
+.barre{bottom:max(8px,calc(env(safe-area-inset-bottom) - 16px))}
