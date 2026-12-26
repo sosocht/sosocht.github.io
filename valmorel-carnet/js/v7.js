@@ -214,7 +214,7 @@ var verrou;
 function billet(e) {
   var c = [];
   var siege = e.sieges && e.sieges[moi];
-  if (doc(e.id + '.qr')) c.push(el('div', { class: 'qr' }, [image(e.id + '.qr', '', 'Code du billet'), el('p', {}, [NOMS[moi], siege ? ' · siège ' + siege : ''])]));
+  if (doc(e.id + '.qr')) c.push(el('div', { class: 'qr' }, [image(e.id + '.qr', '', 'Code du billet'), el('p', { text: e.operateur === 'flix' && e.sieges ? 'Pour vous deux · ' + e.sieges.sofian + ' et ' + e.sieges.jules : NOMS[moi] + (siege ? ' · siège ' + siege : '') })]));
   if (moi === 'sofian' && doc(e.id + '.w1')) c.push(image(e.id + '.w1', 'page'), image(e.id + '.w2', 'page'));
   c.push(image(e.id + '.vue', 'page', 'Billet'), boutonPdf(e.id));
   feuille(e.de.lieu + ' → ' + e.a.lieu, c);
@@ -326,6 +326,7 @@ function pause(e) {
     if (c.m === 'pied') ic.innerHTML = PIED; else ic.textContent = c.m;
     return el('span', {}, [ic, c.txt, c.prix ? el('em', { class: 'prix', text: c.prix }) : null]);
   })));
+  if (e.metro) { var s = schema({ ligne: [e.metro] }); s.className = 'schema metro-s'; z.appendChild(s); }
   var go = lien('', h, 'act gris'); go.appendChild(ico('route')); go.appendChild(document.createTextNode(e.chemin ? 'Itinéraire' : 'Gare'));
   z.appendChild(el('div', { class: 'actions' }, [go, e.extra ? el('a', { class: 'act blanc', href: e.extra.url, target: '_blank', rel: 'noopener' }, [el('img', { src: e.extra.logo, alt: '' }), e.extra.titre + ' · ' + e.extra.texte.replace(' à pied', '')]) : null]));
   return z;
