@@ -371,3 +371,5 @@ html.auto .porte::after{content:"";width:30px;height:30px;border-radius:50%;bord
 /* v22 : lundi en rouge */
 .frise .lundi{background:var(--rouge);color:#fff}
 .frise .lundi{background:color-mix(in srgb,var(--rouge) 14%,transparent);color:var(--rouge)}
+.verrou{align-self:stretch;min-height:48px;border-radius:24px;background:color-mix(in srgb,var(--rouge) 14%,transparent);color:var(--rouge);font-size:16px;font-weight:750}
+.verrou:active{transform:scale(.975)}

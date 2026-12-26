@@ -374,7 +374,7 @@ function vueInfos(v) {
       feuille('Assurance', [el('p', {}, el('b', { text: a.garantie })), el('p', { text: 'Couvert' }), liste(a.couvre), el('p', { text: 'Non couvert' }), liste(a.necouvre), ref('Contrat', a.contrat)], true);
     }));
   }
-  v.appendChild(el('button', { type: 'button', class: 'verrou', text: 'Verrouiller le carnet', onclick: verrouiller }));
+  v.appendChild(el('button', { type: 'button', class: 'verrou', text: 'Se déconnecter', onclick: verrouiller }));
 }
 
 /* ---------- démarrage ---------- */
