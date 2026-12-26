@@ -330,6 +330,7 @@ function pause(e) {
   var go = lien('', h, 'act gris'); go.appendChild(ico('route')); go.appendChild(document.createTextNode(e.chemin ? 'Itinéraire' : 'Gare'));
   z.appendChild(el('div', { class: 'actions' }, [go, e.extra ? el('a', { class: 'act blanc', href: e.extra.url, target: '_blank', rel: 'noopener' }, [el('img', { src: e.extra.logo, alt: '' }), e.extra.titre + ' · ' + e.extra.texte.replace(' à pied', '')]) : null]));
   if (e.fin) z.appendChild(z.firstChild);
+  if (!e.chemin) { var tag = el('span', { class: 'p-tag' }); tag.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>Pause'; z.insertBefore(tag, z.firstChild); }
   return z;
 }
 

@@ -357,3 +357,13 @@ html.auto .porte::after{content:"";width:30px;height:30px;border-radius:50%;bord
 
 /* v20 : barre du bas au même niveau avec ou sans la barre du navigateur */
 .barre{bottom:max(8px,calc(env(safe-area-inset-bottom) - 16px))}
+
+/* v21 : pauses aérées, liens en ligne en bouton contour, barre plus basse */
+.barre{bottom:max(8px,calc(env(safe-area-inset-bottom) - 20px))}
+.liaison{margin:14px 8px}
+.liaison .p-tag{align-self:flex-start;display:flex;align-items:center;gap:5px;padding:5px 11px 5px 7px;border-radius:14px;background:var(--gris);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--doux)}
+.p-tag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.liaison .actions{margin-top:6px}
+.plus .btn,.passe.alti .plus .btn{background:none;border:1.5px solid var(--bleu);color:var(--bleu);border-radius:23px;min-height:46px;margin-top:4px}
+.plus .btn::after{content:"↗";margin-left:8px;font-weight:700}
+.liaison{margin:22px 8px;gap:10px}
