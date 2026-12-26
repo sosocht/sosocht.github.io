@@ -291,3 +291,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--bleu);outline-offse
 .sens button{position:relative}
 .sens button[aria-pressed="true"]{background:none;box-shadow:none}
 .trajets{display:flex;flex-direction:column;gap:14px}
+
+/* v12 : écran du code plus haut */
+.porte{padding-bottom:calc(env(safe-area-inset-bottom) + 9vh)}
+#code{position:relative;gap:8px}
+#code .retour{position:absolute;left:0;top:0;min-height:44px}
+#code .av{width:76px;height:76px;font-size:30px}
+#code .points{margin:4px 0 8px}
+.clavier{grid-template-columns:repeat(3,70px);gap:12px 22px}
+.clavier button{height:70px;font-size:29px}
+@media (max-height:600px){.porte{padding-bottom:16px}.clavier{grid-template-columns:repeat(3,60px);gap:8px 20px}.clavier button{height:60px}#code .av{width:56px;height:56px}}
+.hero .compte{gap:10px;min-width:0}
+.hero .compte b{font-size:clamp(30px,9.6vw,44px)}
+.hero .compte small{margin-left:2px}
