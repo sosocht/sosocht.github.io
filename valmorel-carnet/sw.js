@@ -1,13 +1,18 @@
-/* Service worker : garde le carnet et les billets chiffrés pour les ouvrir sans connexion. */
-const V = 'carnet-v4';
-const BASE = ['./', 'index.html', 'css/style.css?v=6', 'js/app.js?v=6', 'manifest.webmanifest', 'icon.svg', 'data/meta.json', 'data/secret.enc'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(BASE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'carnet-fichiers-v2').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* Garde tout sur le téléphone pour ouvrir sans réseau. */
+const V = 'carnet-my4vyiyg';
+const BASE = ['./', 'index.html', 'css/v7.css?v=my4vyiyg', 'js/v7.js?v=my4vyiyg', 'manifest.webmanifest', 'icon.svg', 'data/m7.json', 'data/s7.enc'].concat(["files/x01-my4vyiyg.enc","files/x02-my4vyiyg.enc","files/x03-my4vyiyg.enc","files/x04-my4vyiyg.enc","files/x05-my4vyiyg.enc","files/x06-my4vyiyg.enc","files/x07-my4vyiyg.enc","files/x08-my4vyiyg.enc","files/x09-my4vyiyg.enc","files/x10-my4vyiyg.enc","files/x11-my4vyiyg.enc","files/x12-my4vyiyg.enc","files/x13-my4vyiyg.enc","files/x14-my4vyiyg.enc","files/x15-my4vyiyg.enc","files/x16-my4vyiyg.enc","files/x17-my4vyiyg.enc","files/x18-my4vyiyg.enc","files/x19-my4vyiyg.enc","files/x20-my4vyiyg.enc","files/x21-my4vyiyg.enc","files/x22-my4vyiyg.enc","files/x23-my4vyiyg.enc","files/x24-my4vyiyg.enc","files/x25-my4vyiyg.enc","files/x26-my4vyiyg.enc"]);
+self.addEventListener('install', e => e.waitUntil(caches.open(V)
+  .then(c => Promise.all(BASE.map(u => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(u); return c.put(u, r); }))))
+  .then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys()
+  .then(ks => Promise.all(ks.filter(k => k.startsWith('carnet') && k !== V).map(k => caches.delete(k))))
+  .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(r).then(rep => { if (rep.ok) { const copie = rep.clone(); const nom = new URL(r.url).pathname.includes('/files/') ? 'carnet-fichiers-v2' : V; caches.open(nom).then(c => c.put(r, copie)); } return rep; })
-      .catch(() => caches.match(r, { ignoreSearch: false }).then(m => m || caches.match(r, { ignoreSearch: true })))
-  );
+  const fixe = /\.enc$/.test(new URL(r.url).pathname) && r.url.indexOf('/files/') > 0;
+  const reseau = () => fetch(r).then(rep => { if (rep.ok) { const k = rep.clone(); caches.open(V).then(c => c.put(r, k)); } return rep; });
+  e.respondWith(fixe
+    ? caches.match(r).then(m => m || reseau())
+    : reseau().catch(() => caches.match(r).then(m => m || caches.match(r, { ignoreSearch: true }))));
 });

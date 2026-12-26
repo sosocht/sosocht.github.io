@@ -3,56 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carnet de voyage Valmorel</title>
-<meta name="description" content="Carnet protégé par mot de passe.">
+<title>Carnet</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0E1A2B">
+<meta name="theme-color" content="#0b1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/v7.css?v=my4vyiyg">
 </head>
 <body>
-
-<section class="porte" id="porte" aria-labelledby="porte-titre">
-  <div class="porte-boite">
-    <h1 id="porte-titre">Code d'accès</h1>
-    <div class="points" id="points" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<section id="porte" class="porte">
+  <div class="ecran" id="qui">
+    <h1>Qui es-tu ?</h1>
+    <button type="button" class="profil" data-u="jules"><span class="av av-j">J</span><b>Jules</b></button>
+    <button type="button" class="profil" data-u="sofian"><span class="av av-s">S</span><b>Sofian</b></button>
+  </div>
+  <div class="ecran" id="code" hidden>
+    <button type="button" class="retour" id="retour">Retour</button>
+    <span class="av" id="code-av"></span>
+    <h2 id="code-nom"></h2>
+    <p class="doux" id="code-msg">Entre ton code</p>
+    <div class="points" id="points"><i></i><i></i><i></i><i></i></div>
     <div class="clavier" id="clavier"></div>
-    <p class="erreur" id="erreur" role="alert"></p>
   </div>
 </section>
-
 <div id="appli" hidden>
-  <header class="hero">
-    <div class="gouttiere">
-      <p class="label" id="hero-sous"></p>
-      <h1 id="hero-titre"></h1>
-      <p class="hero-grand" id="hero-grand"></p>
-      <p class="label" id="hero-petit"></p>
-    </div>
-  </header>
-
-  <nav class="onglets" aria-label="Parties du carnet">
-    <div class="gouttiere onglets-liste" role="tablist">
-      <button type="button" role="tab" class="onglet" data-onglet="aller" aria-selected="true">Aller</button>
-      <button type="button" role="tab" class="onglet" data-onglet="retour" aria-selected="false">Retour</button>
-      <button type="button" role="tab" class="onglet" data-onglet="argent" aria-selected="false">Argent</button>
-      <button type="button" role="tab" class="onglet" data-onglet="infos" aria-selected="false">Infos</button>
-    </div>
-  </nav>
-
-  <main class="gouttiere" id="contenu"></main>
+  <main id="vue"></main>
+  <nav class="barre" id="barre"></nav>
 </div>
-
-<dialog id="visionneuse" class="visionneuse">
-  <div class="visionneuse-barre">
-    <p class="label" id="visionneuse-titre"></p>
-    <button type="button" class="btn btn-secondaire" id="visionneuse-fermer">Fermer</button>
-  </div>
-  <img id="visionneuse-img" alt="">
-</dialog>
-
-<script src="js/app.js?v=6"></script>
+<dialog id="feuille" class="feuille"></dialog>
+<script src="js/v7.js?v=my4vyiyg"></script>
 </body>
 </html>

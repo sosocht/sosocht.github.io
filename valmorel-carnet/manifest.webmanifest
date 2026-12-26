@@ -1,9 +1,1 @@
-{
-  "name": "Carnet de voyage Valmorel",
-  "short_name": "Valmorel",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0E1A2B",
-  "theme_color": "#0E1A2B",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
-}
+{"name":"Carnet","short_name":"Carnet","start_url":"./","display":"standalone","background_color":"#0b1424","theme_color":"#0b1424","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
