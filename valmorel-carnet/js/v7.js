@@ -80,17 +80,84 @@ function entrer() {
   var auj = new Date().toLocaleDateString('sv');
   jour = D.repas.jours.some(function (j) { return j[0] === auj; }) ? auj : D.repas.jours[0][0];
   sens = new Date() > new Date(D.itineraire.etapes.filter(function (e) { return e.id === 's5'; })[0].quand) ? 'retour' : 'aller';
-  aller('billets');
+  aller('billets', true);
 }
-function aller(o) {
-  onglet = o; clearInterval(tic);
-  [].forEach.call($('#barre').children, function (b) { b.setAttribute('aria-current', b.dataset.o === o ? 'page' : 'false'); });
-  dessiner(); window.scrollTo(0, 0);
+function remplir(v, nom) {
+  v.textContent = '';
+  ({ billets: vueBillets, sac: vueSac, matin: vueMatin, infos: vueInfos })[nom](v);
 }
-function dessiner() {
-  var v = $('#vue'); v.textContent = ''; v.className = 'v-' + onglet;
-  ({ billets: vueBillets, sac: vueSac, matin: vueMatin, infos: vueInfos })[onglet](v);
+function dessiner() { var v = $('#vue'); v.classList.remove('glisse'); remplir(v, onglet); }
+function rang(o) { for (var i = 0; i < ONGLETS.length; i++) if (ONGLETS[i][0] === o) return i; return 0; }
+function barre(pos, anime) {
+  var b = $('#barre'), p = b.querySelector('.pilule');
+  if (!p) { p = el('span', { class: 'pilule' }); b.insertBefore(p, b.firstChild); }
+  p.style.transition = anime ? '' : 'none';
+  p.style.transform = 'translateX(' + pos * 100 + '%)';
+  [].forEach.call(b.querySelectorAll('button'), function (x, i) { x.setAttribute('aria-current', i === Math.round(pos) ? 'page' : 'false'); });
 }
+var fantome = null, enCours = false, DUREE = 'transform .38s cubic-bezier(.22,.9,.24,1)';
+function preparer(o, cote) {
+  fantome = el('main', { class: 'fantome glisse' });
+  fantome.dataset.o = o; fantome.dataset.cote = cote;
+  $('#appli').appendChild(fantome);
+  remplir(fantome, o);
+  placer(0, false);
+}
+function placer(dx, anime) {
+  var v = $('#vue'), w = window.innerWidth;
+  v.style.transition = anime ? DUREE : 'none';
+  v.style.transform = dx ? 'translateX(' + dx + 'px)' : (anime ? 'translateX(0)' : '');
+  if (fantome) { fantome.style.transition = v.style.transition; fantome.style.transform = 'translateX(' + (fantome.dataset.cote * w + dx) + 'px)'; }
+}
+function conclure(valide) {
+  var f = fantome, v = $('#vue'), o = f.dataset.o, w = window.innerWidth, cote = +f.dataset.cote;
+  enCours = true;
+  placer(valide ? -cote * w : 0, true);
+  barre(rang(valide ? o : onglet), true);
+  setTimeout(function () {
+    if (valide) {
+      if (onglet === 'billets') clearInterval(tic);
+      onglet = o; v.textContent = ''; v.classList.add('glisse');
+      while (f.firstChild) v.appendChild(f.firstChild);
+      window.scrollTo(0, 0);
+    }
+    v.style.transition = 'none'; v.style.transform = '';
+    f.remove(); fantome = null; enCours = false;
+  }, sobre ? 0 : 390);
+}
+function aller(o, direct) {
+  if (enCours) return;
+  if (direct) { clearInterval(tic); onglet = o; barre(rang(o), false); dessiner(); window.scrollTo(0, 0); return; }
+  if (o === onglet) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  preparer(o, rang(o) > rang(onglet) ? 1 : -1);
+  void fantome.offsetWidth;
+  conclure(true);
+}
+var geste = null;
+$('#appli').addEventListener('touchstart', function (e) {
+  geste = (enCours || e.touches.length > 1 || e.target.closest('#barre')) ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), sens: null, dx: 0 };
+}, { passive: true });
+$('#appli').addEventListener('touchmove', function (e) {
+  if (!geste) return;
+  var dx = e.touches[0].clientX - geste.x, dy = e.touches[0].clientY - geste.y;
+  if (!geste.sens) { if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return; geste.sens = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'h' : 'v'; }
+  if (geste.sens !== 'h') return;
+  e.preventDefault();
+  var cote = dx < 0 ? 1 : -1, cible = ONGLETS[rang(onglet) + cote];
+  if (fantome && (!cible || fantome.dataset.o !== cible[0])) { fantome.remove(); fantome = null; }
+  if (cible && !fantome) preparer(cible[0], cote);
+  geste.dx = cible ? dx : dx / 4;
+  placer(geste.dx, false);
+  barre(rang(onglet) - (cible ? dx / window.innerWidth : 0), false);
+}, { passive: false });
+function fin() {
+  if (!geste || geste.sens !== 'h') { geste = null; return; }
+  var d = geste.dx, vite = Math.abs(d) / Math.max(1, Date.now() - geste.t) > .4 && Math.abs(d) > 30;
+  geste = null;
+  if (fantome) conclure(vite || Math.abs(d) > window.innerWidth * .3); else placer(0, true);
+}
+$('#appli').addEventListener('touchend', fin);
+$('#appli').addEventListener('touchcancel', fin);
 function titre(v, sur, t) {
   v.appendChild(el('header', { class: 'tete' }, [el('div', {}, [el('p', { class: 'sur', text: sur }), el('h1', { text: t })]),
     el('button', { type: 'button', class: 'av av-' + moi[0] + ' petit', text: NOMS[moi][0], 'aria-label': 'Changer de personne', onclick: verrouiller })]));
