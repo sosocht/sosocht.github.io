@@ -39,7 +39,7 @@ function avatar(n, u) {
   n.textContent = '';
   return n;
 }
-[].forEach.call(document.querySelectorAll('.profil'), function (b) { avatar(b.querySelector('.av'), b.dataset.u); });
+[].forEach.call(document.querySelectorAll('.profil[data-u]'), function (b) { avatar(b.querySelector('.av'), b.dataset.u); });
 
 /* ---------- porte ---------- */
 var choisi, code = '', occupe = false;
@@ -61,7 +61,7 @@ function taper(n) {
     setTimeout(function () { code = ''; occupe = false; points(); }, 500);
   });
 }
-[].forEach.call(document.querySelectorAll('.profil'), function (b) { b.onclick = function () { choisir(b.dataset.u); }; });
+[].forEach.call(document.querySelectorAll('.profil[data-u]'), function (b) { b.onclick = function () { choisir(b.dataset.u); }; });
 $('#retour').onclick = function () { $('#code').hidden = true; $('#qui').hidden = false; code = ''; };
 ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function (n) {
   $('#clavier').appendChild(n === '' ? el('span') : el('button', { type: 'button', text: n, class: n === '⌫' ? 'eff' : null, 'aria-label': n === '⌫' ? 'Effacer' : n, onclick: function () { if (n === '⌫') { if (!occupe) { code = code.slice(0, -1); points(); } } else taper(n); } }));
