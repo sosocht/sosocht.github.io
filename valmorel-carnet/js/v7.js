@@ -226,7 +226,7 @@ function billet(e) {
   var c = [];
   var siege = e.sieges && e.sieges[moi];
   if (doc(e.id + '.qr')) c.push(el('div', { class: 'qr' }, [image(e.id + '.qr', '', 'Code du billet'), el('p', { text: e.operateur === 'flix' && e.sieges ? 'Pour vous deux · ' + e.sieges.sofian + ' et ' + e.sieges.jules : NOMS[moi] + (siege ? ' · siège ' + siege : '') })]));
-  if (moi === 'sofian' && doc(e.id + '.w1')) c.push(image(e.id + '.w1', 'page'), image(e.id + '.w2', 'page'));
+  if (doc(e.id + '.carte')) c.push(image(e.id + '.carte', 'page', 'Billet SNCF Connect'));
   c.push(image(e.id + '.vue', 'page', 'Billet'), boutonPdf(e.id));
   feuille(e.de.lieu + ' → ' + e.a.lieu, c);
   if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { verrou = w; }, function () {});
