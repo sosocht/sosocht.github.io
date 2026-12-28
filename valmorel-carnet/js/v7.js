@@ -31,8 +31,19 @@ function deverrouiller(u, code) {
       .then(function (k) { return ouvre(k, b64(m.users[u].cle)); });
   }).then(aes).then(function (k) { cle = k; return prends('data/s7.enc'); })
     .then(function (buf) { return ouvre(cle, new Uint8Array(buf)); })
-    .then(function (c) { D = JSON.parse(new TextDecoder().decode(c)); moi = u; ecrire('carnet7-pp-sofian', null); ecrire('carnet7-pp-jules', null); ecrire('carnet7', JSON.stringify([u, code])); ecrire('carnet-mdp', null); entrer(); });
+    .then(function (c) { D = JSON.parse(new TextDecoder().decode(c)); moi = u; ecrire('carnet7-pp-sofian', null); ecrire('carnet7-pp-jules', null); ecrire('carnet7', null); retenir(u, code); ecrire('carnet-mdp', null); entrer(); });
 }
+
+/* Le code reste en mémoire dans cet onglet seulement, et s'efface après 5 minutes hors de la page. */
+var DELAI = 5 * 60 * 1000, session = null, minuterie;
+function garder(v) { try { if (v === null) sessionStorage.removeItem('carnet-session'); else sessionStorage.setItem('carnet-session', JSON.stringify(v)); } catch (e) {} }
+function retenir(u, code) { session = [u, code, Date.now()]; garder(session); }
+function reprendre() { try { var s = JSON.parse(sessionStorage.getItem('carnet-session')); if (s && Date.now() - s[2] < DELAI) return s; } catch (e) {} garder(null); return null; }
+function parti() { if (!session) return; session[2] = Date.now(); garder(session); clearTimeout(minuterie); minuterie = setTimeout(verrouiller, DELAI); }
+function revenu() { if (!session) return; clearTimeout(minuterie); if (Date.now() - session[2] >= DELAI) verrouiller(); }
+document.addEventListener('visibilitychange', function () { if (document.hidden) parti(); else revenu(); });
+window.addEventListener('pagehide', parti);
+window.addEventListener('pageshow', function (e) { if (e.persisted) revenu(); });
 
 function avatar(n, u) {
   n.style.backgroundImage = 'url("pp/' + u + '.webp")';
@@ -183,7 +194,7 @@ function titre(v, t) {
   v.appendChild(el('header', { class: 'tete' }, [el('h1', { text: t }),
     avatar(el('button', { type: 'button', class: 'av av-' + moi[0] + ' petit', 'aria-label': 'Changer de personne', onclick: verrouiller }), moi)]));
 }
-function verrouiller() { ecrire('carnet7', null); location.reload(); }
+function verrouiller() { session = null; garder(null); $('#appli').hidden = true; location.reload(); }
 
 /* ---------- fichiers ---------- */
 function doc(k) { return D.docs.filter(function (d) { return d.key === k; })[0]; }
@@ -378,10 +389,11 @@ function vueInfos(v) {
 }
 
 /* ---------- démarrage ---------- */
-var mem; try { mem = JSON.parse(lire('carnet7')); } catch (e) {}
+ecrire('carnet7', null);
+var mem = reprendre();
 if (mem) { choisir(mem[0]); occupe = true; $('#code-msg').textContent = 'Ouverture…';
   var fini = function () { occupe = false; document.documentElement.classList.remove('auto'); };
-  deverrouiller(mem[0], mem[1]).then(fini, function (e) { fini(); if (e && e.name === 'OperationError') ecrire('carnet7', null); $('#code-msg').textContent = 'Entre ton code'; }); }
+  deverrouiller(mem[0], mem[1]).then(fini, function (e) { fini(); if (e && e.name === 'OperationError') garder(null); $('#code-msg').textContent = 'Entre ton code'; }); }
 else document.documentElement.classList.remove('auto');
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

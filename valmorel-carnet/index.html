@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<script>try{if(localStorage.getItem('carnet7'))document.documentElement.className='auto'}catch(e){}</script>
-<link rel="stylesheet" href="css/v7.css?v=6b31e883">
+<script>try{if(Date.now()-JSON.parse(sessionStorage.getItem('carnet-session'))[2]<3e5)document.documentElement.className='auto'}catch(e){}</script>
+<link rel="stylesheet" href="css/v7.css?v=6b31e9b9">
 </head>
 <body>
 <section id="porte" class="porte">
@@ -36,6 +36,6 @@
   <nav class="barre" id="barre"></nav>
 </div>
 <dialog id="feuille" class="feuille"></dialog>
-<script src="js/v7.js?v=6b31e883"></script>
+<script src="js/v7.js?v=6b31e9b9"></script>
 </body>
 </html>
